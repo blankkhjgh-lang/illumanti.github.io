@@ -39,11 +39,6 @@ body {
  overflow-x: hidden;
 }
 
-
-/* =========================================
- FULL SCREEN BACKGROUND
-========================================= */
-
 #backgroundLayer {
  position: fixed;
  z-index: -10;
@@ -52,20 +47,11 @@ body {
  width: 100vw;
  height: 100vh;
  height: 100dvh;
-
- background:
- radial-gradient(
- circle at top,
- var(--bg-glow),
- var(--bg-mid) 45%,
- var(--bg-main) 100%
- );
-
+ background: radial-gradient(circle at top, var(--bg-glow), var(--bg-mid) 45%, var(--bg-main) 100%);
  background-size: cover;
  background-position: center;
  background-repeat: no-repeat;
 }
-
 
 #backgroundOverlay {
  position: fixed;
@@ -79,425 +65,181 @@ body {
  pointer-events: none;
 }
 
-
-/* =========================================
- THEMES
-========================================= */
-
 body.theme-cyan {
- --bg-main: #000000;
- --bg-mid: #020b0b;
- --bg-glow: #003333;
- --accent: #00ffff;
- --accent-soft: rgba(0, 255, 255, 0.15);
- --border: rgba(0, 255, 255, 0.45);
- --card: #050505;
- --button: #080808;
- --text: #ffffff;
- --muted: #6f9999;
+ --bg-main: #000000; --bg-mid: #020b0b; --bg-glow: #003333;
+ --accent: #00ffff; --accent-soft: rgba(0,255,255,0.15);
+ --border: rgba(0,255,255,0.45); --card: #050505; --button: #080808;
+ --text: #ffffff; --muted: #6f9999;
 }
-
-
 body.theme-red {
- --bg-main: #000000;
- --bg-mid: #0b0202;
- --bg-glow: #330000;
- --accent: #ff1744;
- --accent-soft: rgba(255, 23, 68, 0.15);
- --border: rgba(255, 23, 68, 0.45);
- --card: #050000;
- --button: #080000;
- --text: #ffffff;
- --muted: #996f6f;
+ --bg-main: #000000; --bg-mid: #0b0202; --bg-glow: #330000;
+ --accent: #ff1744; --accent-soft: rgba(255,23,68,0.15);
+ --border: rgba(255,23,68,0.45); --card: #050000; --button: #080000;
+ --text: #ffffff; --muted: #996f6f;
 }
-
-
 body.theme-purple {
- --bg-main: #000000;
- --bg-mid: #08020b;
- --bg-glow: #260033;
- --accent: #c000ff;
- --accent-soft: rgba(192, 0, 255, 0.15);
- --border: rgba(192, 0, 255, 0.45);
- --card: #050005;
- --button: #080008;
- --text: #ffffff;
- --muted: #956f99;
+ --bg-main: #000000; --bg-mid: #08020b; --bg-glow: #260033;
+ --accent: #c000ff; --accent-soft: rgba(192,0,255,0.15);
+ --border: rgba(192,0,255,0.45); --card: #050005; --button: #080008;
+ --text: #ffffff; --muted: #956f99;
 }
-
-
 body.theme-green {
- --bg-main: #000000;
- --bg-mid: #020b04;
- --bg-glow: #003315;
- --accent: #00ff66;
- --accent-soft: rgba(0, 255, 102, 0.15);
- --border: rgba(0, 255, 102, 0.45);
- --card: #000500;
- --button: #000800;
- --text: #ffffff;
- --muted: #6f997d;
+ --bg-main: #000000; --bg-mid: #020b04; --bg-glow: #003315;
+ --accent: #00ff66; --accent-soft: rgba(0,255,102,0.15);
+ --border: rgba(0,255,102,0.45); --card: #000500; --button: #000800;
+ --text: #ffffff; --muted: #6f997d;
 }
-
-
 body.theme-yellow {
- --bg-main: #000000;
- --bg-mid: #0b0b02;
- --bg-glow: #333300;
- --accent: #ffff00;
- --accent-soft: rgba(255, 255, 0, 0.15);
- --border: rgba(255, 255, 0, 0.45);
- --card: #050500;
- --button: #080800;
- --text: #ffffff;
- --muted: #99996f;
+ --bg-main: #000000; --bg-mid: #0b0b02; --bg-glow: #333300;
+ --accent: #ffff00; --accent-soft: rgba(255,255,0,0.15);
+ --border: rgba(255,255,0,0.45); --card: #050500; --button: #080800;
+ --text: #ffffff; --muted: #99996f;
 }
-
-
 body.theme-white {
- --bg-main: #ffffff;
- --bg-mid: #eeeeee;
- --bg-glow: #ffffff;
- --accent: #000000;
- --accent-soft: rgba(0, 0, 0, 0.08);
- --border: rgba(0, 0, 0, 0.3);
- --card: #ffffff;
- --button: #f2f2f2;
- --text: #000000;
- --muted: #666666;
+ --bg-main: #ffffff; --bg-mid: #eeeeee; --bg-glow: #ffffff;
+ --accent: #000000; --accent-soft: rgba(0,0,0,0.08);
+ --border: rgba(0,0,0,0.3); --card: #ffffff; --button: #f2f2f2;
+ --text: #000000; --muted: #666666;
 }
-
-
-/* =========================================
- THEME MENU
-========================================= */
 
 .theme-menu {
- width: 100%;
- max-width: 900px;
- margin: 12px auto;
- display: flex;
- justify-content: center;
- gap: 6px;
- flex-wrap: wrap;
+ width: 100%; max-width: 900px; margin: 12px auto;
+ display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
 }
 
-
-.theme-button,
-.custom-button,
-.remove-background {
- padding: 7px 11px;
- border-radius: 20px;
- background: var(--button);
- color: var(--text);
- border: 1px solid var(--border);
- font-size: 10px;
- font-weight: 800;
- cursor: pointer;
- transition: 0.2s;
+.theme-button, .custom-button, .remove-background {
+ padding: 7px 11px; border-radius: 20px; background: var(--button);
+ color: var(--text); border: 1px solid var(--border);
+ font-size: 10px; font-weight: 800; cursor: pointer; transition: 0.2s;
 }
 
-
-.theme-button:hover,
-.custom-button:hover,
-.remove-background:hover {
- color: var(--accent);
- border-color: var(--accent);
+.theme-button:hover, .custom-button:hover, .remove-background:hover {
+ color: var(--accent); border-color: var(--accent);
  box-shadow: 0 0 10px var(--accent-soft);
 }
 
-
-#backgroundInput {
- display: none;
-}
-
-
-.remove-background {
- display: none;
-}
-
-
-/* =========================================
- HEADER
-========================================= */
+#backgroundInput { display: none; }
+.remove-background { display: none; }
 
 .header {
- text-align: center;
- padding: 30px 20px 20px;
- margin-bottom: 15px;
+ text-align: center; padding: 30px 20px 20px; margin-bottom: 15px;
 }
-
 
 .header h1 {
- font-size: 32px;
- font-weight: 900;
- line-height: 1.1;
- text-transform: uppercase;
- letter-spacing: -1px;
- color: var(--accent);
- text-shadow: 0 0 15px var(--accent-soft);
+ font-size: 32px; font-weight: 900; line-height: 1.1;
+ text-transform: uppercase; letter-spacing: -1px;
+ color: var(--accent); text-shadow: 0 0 15px var(--accent-soft);
 }
-
-
-/* =========================================
- CATEGORY BUTTONS
-========================================= */
 
 .buttons-container {
- width: 100%;
- max-width: 900px;
- margin: 0 auto 15px;
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 10px;
- padding: 0 5px;
+ width: 100%; max-width: 900px; margin: 0 auto 15px;
+ display: grid; grid-template-columns: repeat(3, 1fr);
+ gap: 10px; padding: 0 5px;
 }
-
 
 .btn {
- padding: 12px 8px;
- border-radius: 9999px;
- border: 1px solid var(--border);
- background: rgba(0, 0, 0, 0.75);
- color: var(--text);
- font-size: 11px;
- font-weight: 800;
- text-align: center;
- cursor: pointer;
- transition: all 0.2s ease;
- text-transform: uppercase;
- letter-spacing: 0.3px;
+ padding: 12px 8px; border-radius: 9999px;
+ border: 1px solid var(--border); background: rgba(0,0,0,0.75);
+ color: var(--text); font-size: 11px; font-weight: 800;
+ text-align: center; cursor: pointer; transition: all 0.2s ease;
+ text-transform: uppercase; letter-spacing: 0.3px;
 }
 
-
-.btn:hover,
-.btn.active {
- background: var(--accent);
- color: var(--bg-main);
- border-color: var(--accent);
- transform: scale(1.03);
+.btn:hover, .btn.active {
+ background: var(--accent); color: var(--bg-main);
+ border-color: var(--accent); transform: scale(1.03);
  box-shadow: 0 0 15px var(--accent-soft);
 }
-
-
-/* =========================================
- SEARCH BAR
-========================================= */
 
 .search-bar {
- display: block;
- width: 90%;
- max-width: 500px;
- margin: 15px auto 20px;
- padding: 13px 20px;
- border-radius: 9999px;
- border: 1px solid var(--border);
- background: rgba(0, 0, 0, 0.9);
- color: var(--text);
- font-size: 14px;
- text-align: center;
- outline: none;
+ display: block; width: 90%; max-width: 500px;
+ margin: 15px auto 20px; padding: 13px 20px;
+ border-radius: 9999px; border: 1px solid var(--border);
+ background: rgba(0,0,0,0.9); color: var(--text);
+ font-size: 14px; text-align: center; outline: none;
  box-shadow: 0 0 15px var(--accent-soft);
 }
+.search-bar:focus { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-soft); }
+.search-bar::placeholder { color: var(--muted); }
 
-
-.search-bar:focus {
- border-color: var(--accent);
- box-shadow: 0 0 20px var(--accent-soft);
-}
-
-
-.search-bar::placeholder {
- color: var(--muted);
-}
-
-
-/* =========================================
- LINK CARDS
-========================================= */
-
-.container {
- width: 100%;
- max-width: 900px;
- margin: 0 auto;
-}
-
+.container { width: 100%; max-width: 900px; margin: 0 auto; }
 
 .grid {
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 10px;
+ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
 }
 
-
 .card {
- background: var(--card);
- border: 1px solid var(--border);
- border-radius: 14px;
- overflow: hidden;
- box-shadow:
- 0 0 8px var(--accent-soft),
- inset 0 0 15px var(--accent-soft);
+ background: var(--card); border: 1px solid var(--border);
+ border-radius: 14px; overflow: hidden;
+ box-shadow: 0 0 8px var(--accent-soft), inset 0 0 15px var(--accent-soft);
  transition: 0.2s ease;
 }
 
-
 .card:hover {
- transform: translateY(-3px);
- border-color: var(--accent);
+ transform: translateY(-3px); border-color: var(--accent);
  box-shadow: 0 0 18px var(--accent-soft);
 }
 
-
 .image-area {
- height: 110px;
- margin: 6px;
- border-radius: 10px;
- display: flex;
- align-items: center;
- justify-content: center;
+ height: 110px; margin: 6px; border-radius: 10px;
+ display: flex; align-items: center; justify-content: center;
  position: relative;
-
- background:
- radial-gradient(
- circle,
- var(--accent-soft),
- transparent 65%
- );
+ background: radial-gradient(circle, var(--accent-soft), transparent 65%);
 }
-
 
 .link-icon {
- width: 55px;
- height: 55px;
- border-radius: 50%;
- display: flex;
- align-items: center;
- justify-content: center;
- font-size: 23px;
- background: var(--card);
- color: var(--accent);
- border: 2px solid var(--accent);
- box-shadow: 0 0 12px var(--accent-soft);
+ width: 55px; height: 55px; border-radius: 50%;
+ display: flex; align-items: center; justify-content: center;
+ font-size: 23px; background: var(--card); color: var(--accent);
+ border: 2px solid var(--accent); box-shadow: 0 0 12px var(--accent-soft);
  font-weight: 900;
 }
-
 
 .hot {
- position: absolute;
- top: 6px;
- left: 6px;
- padding: 4px 9px;
- border-radius: 15px;
- background: var(--accent);
- color: var(--bg-main);
- font-size: 9px;
- font-weight: 900;
+ position: absolute; top: 6px; left: 6px;
+ padding: 4px 9px; border-radius: 15px;
+ background: var(--accent); color: var(--bg-main);
+ font-size: 9px; font-weight: 900;
 }
 
+.info { text-align: center; padding: 0 8px 9px; }
 
-.info {
- text-align: center;
- padding: 0 8px 9px;
-}
-
-
-.title {
- font-size: 14px;
- font-weight: 800;
- color: var(--text);
- margin-bottom: 4px;
-}
-
+.title { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
 
 .url {
- font-size: 8px;
- color: var(--muted);
- white-space: nowrap;
- overflow: hidden;
- text-overflow: ellipsis;
- margin-bottom: 8px;
+ font-size: 8px; color: var(--muted);
+ white-space: nowrap; overflow: hidden;
+ text-overflow: ellipsis; margin-bottom: 8px;
 }
 
-
-.buttons {
- border-top: 1px solid var(--border);
- padding-top: 7px;
-}
-
+.buttons { border-top: 1px solid var(--border); padding-top: 7px; }
 
 .favorite {
- width: 100%;
- padding: 7px;
- border-radius: 15px;
- background: var(--button);
- border: 1px solid var(--border);
- color: var(--text);
- font-size: 9px;
- font-weight: 700;
- cursor: pointer;
- margin-bottom: 6px;
+ width: 100%; padding: 7px; border-radius: 15px;
+ background: var(--button); border: 1px solid var(--border);
+ color: var(--text); font-size: 9px; font-weight: 700;
+ cursor: pointer; margin-bottom: 6px;
 }
-
 
 .view-more {
- display: block;
- width: 100%;
- padding: 7px;
- border-radius: 15px;
- background: var(--accent);
- color: var(--bg-main);
- border: 1px solid var(--accent);
- font-size: 10px;
- font-weight: 900;
- text-decoration: none;
+ display: block; width: 100%; padding: 7px; border-radius: 15px;
+ background: var(--accent); color: var(--bg-main);
+ border: 1px solid var(--accent); font-size: 10px;
+ font-weight: 900; text-decoration: none;
 }
 
-
-.heart {
- font-size: 12px;
- vertical-align: middle;
- margin-right: 3px;
-}
-
-
-/* =========================================
- MOBILE
-========================================= */
+.heart { font-size: 12px; vertical-align: middle; margin-right: 3px; }
 
 @media (max-width: 700px) {
-
- .header h1 {
- font-size: 25px;
- }
-
- .buttons-container {
- grid-template-columns: repeat(2, 1fr);
- gap: 8px;
- }
-
- .grid {
- grid-template-columns: repeat(2, 1fr);
- gap: 8px;
- }
-
- .image-area {
- height: 100px;
- }
-
+ .header h1 { font-size: 25px; }
+ .buttons-container { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+ .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+ .image-area { height: 100px; }
 }
 
-
 @media (max-width: 400px) {
-
- .header h1 {
- font-size: 22px;
- }
-
- .image-area {
- height: 90px;
- }
-
+ .header h1 { font-size: 22px; }
+ .image-area { height: 90px; }
 }
 
 </style>
@@ -506,1860 +248,294 @@ body.theme-white {
 
 <body class="theme-cyan">
 
-
-<!-- FULL SCREEN BACKGROUND -->
-
 <div id="backgroundLayer"></div>
-
 <div id="backgroundOverlay"></div>
 
-
-<!-- THEME MENU -->
-
 <div class="theme-menu">
-
- <button
- class="theme-button"
- onclick="setTheme('cyan')">
- Cyan
- </button>
-
- <button
- class="theme-button"
- onclick="setTheme('red')">
- Red
- </button>
-
- <button
- class="theme-button"
- onclick="setTheme('purple')">
- Purple
- </button>
-
- <button
- class="theme-button"
- onclick="setTheme('green')">
- Green
- </button>
-
- <button
- class="theme-button"
- onclick="setTheme('yellow')">
- Yellow
- </button>
-
- <button
- class="theme-button"
- onclick="setTheme('white')">
- White
- </button>
-
+ <button class="theme-button" onclick="setTheme('cyan')">Cyan</button>
+ <button class="theme-button" onclick="setTheme('red')">Red</button>
+ <button class="theme-button" onclick="setTheme('purple')">Purple</button>
+ <button class="theme-button" onclick="setTheme('green')">Green</button>
+ <button class="theme-button" onclick="setTheme('yellow')">Yellow</button>
+ <button class="theme-button" onclick="setTheme('white')">White</button>
  <label class="custom-button">
-
  Custom Background
-
- <input
- type="file"
- id="backgroundInput"
- accept="image/*"
- onchange="setCustomBackground(event)"
- >
-
+ <input type="file" id="backgroundInput" accept="image/*" onchange="setCustomBackground(event)">
  </label>
-
- <button
- class="remove-background"
- id="removeBackground"
- onclick="removeCustomBackground()">
-
- Remove Background
-
- </button>
-
+ <button class="remove-background" id="removeBackground" onclick="removeCustomBackground()">Remove Background</button>
 </div>
-
-
-<!-- HEADER -->
 
 <div class="header">
-
- <h1>
- Every Link You Could Need
- </h1>
-
+ <h1>Every Link You Could Need</h1>
 </div>
-
-
-<!-- CATEGORY BUTTONS -->
 
 <div class="buttons-container">
-
- <div
- class="btn active"
- data-category="scamming">
- Scamming
- </div>
-
- <div
- class="btn"
- data-category="movies">
- Movies
- </div>
-
- <div
- class="btn"
- data-category="followers-likes">
- Followers/Likes
- </div>
-
- <div
- class="btn"
- data-category="blank2">
- Blank 2
- </div>
-
- <div
- class="btn"
- data-category="blank3">
- Blank 3
- </div>
-
- <div
- class="btn"
- data-category="blank4">
- Blank 4
- </div>
-
- <div
- class="btn"
- data-category="blank5">
- Blank 5
- </div>
-
- <div
- class="btn"
- data-category="blank6">
- Blank 6
- </div>
-
- <div
- class="btn"
- data-category="blank7">
- Blank 7
- </div>
-
+ <div class="btn active" data-category="scamming">Scamming</div>
+ <div class="btn" data-category="movies">Movies</div>
+ <div class="btn" data-category="followers-likes">Followers/Likes</div>
+ <div class="btn" data-category="blank2">Blank 2</div>
+ <div class="btn" data-category="blank3">Blank 3</div>
+ <div class="btn" data-category="blank4">Blank 4</div>
+ <div class="btn" data-category="blank5">Blank 5</div>
+ <div class="btn" data-category="blank6">Blank 6</div>
+ <div class="btn" data-category="blank7">Blank 7</div>
 </div>
 
-
-<!-- SEARCH BAR -->
-
-<input
- type="text"
- class="search-bar"
- placeholder="Search links..."
- id="searchBar">
-
-
-<!-- LINK CARDS -->
+<input type="text" class="search-bar" placeholder="Search links..." id="searchBar">
 
 <div class="container">
-
 <div class="grid">
 
 
 <!-- LINK 1 - VVID / MOVIES -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">1</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://vvid.pages.dev" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Link 1</div>
-
- <div class="url">
- https://vvid.pages.dev
- </div>
-
+ <div class="url">https://vvid.pages.dev</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://vvid.pages.dev"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://vvid.pages.dev" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 2 - BUZZOID / FOLLOWERS-LIKES -->
 
 <div class="card" data-category="followers-likes">
-
  <div class="image-area">
  <div class="hot">HOT</div>
  <div class="link-icon">2</div>
  </div>
-
  <div class="info">
-
  <div class="title">Link 2</div>
-
- <div class="url">
- https://buzzoid.com
- </div>
-
+ <div class="url">https://buzzoid.com</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://buzzoid.com"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://buzzoid.com" target="_blank" rel="noopener noreferrer">View more</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 3 - VENTRIX / SCAMMING -->
 
 <div class="card" data-category="scamming">
-
  <div class="image-area">
  <div class="hot">HOT</div>
  <div class="link-icon">3</div>
  </div>
-
  <div class="info">
-
  <div class="title">Link 3</div>
-
- <div class="url">
- https://ventrix.to/
- </div>
-
+ <div class="url">https://ventrix.to/</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://ventrix.to/"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://ventrix.to/" target="_blank" rel="noopener noreferrer">View more</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 4 - SCAMMING -->
 
 <div class="card" data-category="scamming">
-
  <div class="image-area">
  <div class="link-icon">4</div>
  </div>
-
  <div class="info">
-
  <div class="title">Link 4</div>
-
- <div class="url">
- https://vortiga-shop.to/store/cards/hq
- </div>
-
+ <div class="url">https://vortiga-shop.to/store/cards/hq</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://vortiga-shop.to/store/cards/hq"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://vortiga-shop.to/store/cards/hq" target="_blank" rel="noopener noreferrer">View more</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 5 - CORALINE -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">5</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://drive.google.com/file/d/1TFiL16cNmQmG5pSi-s6od4xgymFqK1kJ/preview" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Coraline</div>
-
- <div class="url">
- https://drive.google.com/file/d/1TFiL16cNmQmG5pSi-s6od4xgymFqK1kJ/view
- </div>
-
+ <div class="url">https://drive.google.com/file/d/1TFiL16cNmQmG5pSi-s6od4xgymFqK1kJ/view</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1TFiL16cNmQmG5pSi-s6od4xgymFqK1kJ/view"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://drive.google.com/file/d/1TFiL16cNmQmG5pSi-s6od4xgymFqK1kJ/view" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 6 - RIO -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">6</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://drive.google.com/file/d/1DIHKkPm7JVwOWWgM5RvYgOhAbFXWOAhf/preview" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Rio</div>
-
- <div class="url">
- https://drive.google.com/file/d/1DIHKkPm7JVwOWWgM5RvYgOhAbFXWOAhf/view
- </div>
-
+ <div class="url">https://drive.google.com/file/d/1DIHKkPm7JVwOWWgM5RvYgOhAbFXWOAhf/view</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1DIHKkPm7JVwOWWgM5RvYgOhAbFXWOAhf/view"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://drive.google.com/file/d/1DIHKkPm7JVwOWWgM5RvYgOhAbFXWOAhf/view" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 7 - CREED 1 -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">7</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://drive.google.com/file/d/1w9nVBGOKDax-xCr-caqekW4hcjRUQWZA/preview" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Creed 1</div>
-
- <div class="url">
- https://drive.google.com/file/d/1w9nVBGOKDax-xCr-caqekW4hcjRUQWZA/view
- </div>
-
+ <div class="url">https://drive.google.com/file/d/1w9nVBGOKDax-xCr-caqekW4hcjRUQWZA/view</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1w9nVBGOKDax-xCr-caqekW4hcjRUQWZA/view"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://drive.google.com/file/d/1w9nVBGOKDax-xCr-caqekW4hcjRUQWZA/view" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 8 - CREED 2 -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">8</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://sites.google.com/view/scholarvision/movies/creed-2?authuser=0" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Creed 2</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/creed-2?authuser=0
- </div>
-
+ <div class="url">https://sites.google.com/view/scholarvision/movies/creed-2?authuser=0</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/creed-2?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://sites.google.com/view/scholarvision/movies/creed-2?authuser=0" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 9 - CREED 3 -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">9</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://sites.google.com/view/scholarvision/movies/creed-3?authuser=0" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Creed 3</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/creed-3?authuser=0
- </div>
-
+ <div class="url">https://sites.google.com/view/scholarvision/movies/creed-3?authuser=0</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/creed-3?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://sites.google.com/view/scholarvision/movies/creed-3?authuser=0" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 10 - CAPTAIN UNDERPANTS -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">10</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://drive.google.com/file/d/1BW7yv_y4uk99Nsjbc--z1beQ_bYYmUXk/preview" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Captain Underpants</div>
-
- <div class="url">
- https://drive.google.com/file/d/1BW7yv_y4uk99Nsjbc--z1beQ_bYYmUXk/view
- </div>
-
+ <div class="url">https://drive.google.com/file/d/1BW7yv_y4uk99Nsjbc--z1beQ_bYYmUXk/view</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1BW7yv_y4uk99Nsjbc--z1beQ_bYYmUXk/view"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://drive.google.com/file/d/1BW7yv_y4uk99Nsjbc--z1beQ_bYYmUXk/view" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 11 - COCO -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">11</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://drive.google.com/file/d/194M4dGCwh1hTxVM1-_axnLSdt4trnbK2/preview" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Coco</div>
-
- <div class="url">
- https://drive.google.com/file/d/194M4dGCwh1hTxVM1-_axnLSdt4trnbK2/view
- </div>
-
+ <div class="url">https://drive.google.com/file/d/194M4dGCwh1hTxVM1-_axnLSdt4trnbK2/view</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/194M4dGCwh1hTxVM1-_axnLSdt4trnbK2/view"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://drive.google.com/file/d/194M4dGCwh1hTxVM1-_axnLSdt4trnbK2/view" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 12 - BATMAN (1989) -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">12</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://sites.google.com/view/scholarvision/batman-1989?authuser=0" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Batman (1989)</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/batman-1989?authuser=0
- </div>
-
+ <div class="url">https://sites.google.com/view/scholarvision/batman-1989?authuser=0</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/batman-1989?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://sites.google.com/view/scholarvision/batman-1989?authuser=0" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 13 - BATMAN RETURNS -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">13</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://sites.google.com/view/scholarvision/batman-returns?authuser=0" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Batman Returns</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/batman-returns?authuser=0
- </div>
-
+ <div class="url">https://sites.google.com/view/scholarvision/batman-returns?authuser=0</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/batman-returns?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://sites.google.com/view/scholarvision/batman-returns?authuser=0" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 14 - BATMAN FOREVER -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">14</div>
+ <div class="image-area" style="height:220px; margin:0; background:#000;">
+ <iframe src="https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
  <div class="title">Batman Forever</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0
- </div>
-
+ <div class="url">https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ <a class="view-more" href="https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0" target="_blank" rel="noopener noreferrer">Open Fullscreen</a>
  </div>
-
  </div>
-
 </div>
 
 
 <!-- LINK 15 - BATMAN & ROBIN -->
 
 <div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">15</div>
- </div>
-
- <div class="info">
-
- <div class="title">Batman & Robin</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 16 - BATMAN BEGINS -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">16</div>
- </div>
-
- <div class="info">
-
- <div class="title">Batman Begins</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/batman-begins?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/batman-begins?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 17 - DARK KNIGHT -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">17</div>
- </div>
-
- <div class="info">
-
- <div class="title">Dark Knight</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/the-dark-knight?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/the-dark-knight?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 18 - THE DARK KNIGHT RISES -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">18</div>
- </div>
-
- <div class="info">
-
- <div class="title">The Dark Knight Rises</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/the-dark-knight-rises?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/the-dark-knight-rises?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 19 - THE BATMAN -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">19</div>
- </div>
-
- <div class="info">
-
- <div class="title">The Batman</div>
-
- <div class="url">
- https://drive.google.com/file/d/16si_yvGyZn5mgvNIHil5xXOR3I8RaTKb/view?usp=sharing
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/16si_yvGyZn5mgvNIHil5xXOR3I8RaTKb/view?usp=sharing"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 20 - BLACK PANTHER -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">20</div>
- </div>
-
- <div class="info">
-
- <div class="title">Black Panther</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/black-panther?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/black-panther?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 21 - BLACK PANTHER: WAKANDA FOREVER -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">21</div>
- </div>
-
- <div class="info">
-
- <div class="title">Black Panther: Wakanda Forever</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/wakanda-forever?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/wakanda-forever?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 22 - BLUE BEETLE -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">22</div>
- </div>
-
- <div class="info">
-
- <div class="title">Blue Beetle</div>
-
- <div class="url">
- https://drive.google.com/file/d/1T2XMXtDAlohPcGdi-u2p9zXF9Os9zkY1/view?usp=sharing
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1T2XMXtDAlohPcGdi-u2p9zXF9Os9zkY1/view?usp=sharing"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 23 - BAD GUYS -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">23</div>
- </div>
-
- <div class="info">
-
- <div class="title">Bad Guys</div>
-
- <div class="url">
- https://drive.google.com/file/d/1Ep4I8JdvH8NlbcqxiNMA8c7U_UAOpewT/view?usp=drive_link
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1Ep4I8JdvH8NlbcqxiNMA8c7U_UAOpewT/view?usp=drive_link"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 24 - BARBIE -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">24</div>
- </div>
-
- <div class="info">
-
- <div class="title">Barbie</div>
-
- <div class="url">
- https://drive.google.com/file/d/1K88LvZ6q9KRwsdiVQ72Wrh5DQqWVLkd3/view?usp=sharing
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1K88LvZ6q9KRwsdiVQ72Wrh5DQqWVLkd3/view?usp=sharing"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 25 - BATMAN BEYOND: RETURN OF THE JOKER -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">25</div>
- </div>
-
- <div class="info">
-
- <div class="title">Batman Beyond: Return Of The Joker</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/return-of-the-joker?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/return-of-the-joker?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 26 - THE BLACKENING -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">26</div>
- </div>
-
- <div class="info">
-
- <div class="title">The Blackening</div>
-
- <div class="url">
- https://drive.google.com/file/d/1VBG7WXqeiZ3BSvPuWUPCL1_iF9znvPI5/view?usp=sharing
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1VBG7WXqeiZ3BSvPuWUPCL1_iF9znvPI5/view?usp=sharing"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 27 - BIRDS OF PREY -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">27</div>
- </div>
-
- <div class="info">
-
- <div class="title">Birds of Prey</div>
-
- <div class="url">
- https://drive.google.com/file/d/1AShi8tLLzbPiPO6vDokf8ew-qBbzh5Pb/view?usp=sharing
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1AShi8tLLzbPiPO6vDokf8ew-qBbzh5Pb/view?usp=sharing"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 28 - BOYZ N THE HOOD -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">28</div>
- </div>
-
- <div class="info">
-
- <div class="title">Boyz n the Hood</div>
-
- <div class="url">
- https://drive.google.com/file/d/1fCv2dJuy8k_NQWAxbNRxqW0_zKetF-uy/view
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1fCv2dJuy8k_NQWAxbNRxqW0_zKetF-uy/view"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 29 - BEETLEJUICE -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">29</div>
- </div>
-
- <div class="info">
-
- <div class="title">Beetlejuice</div>
-
- <div class="url">
- https://drive.google.com/file/d/1fs2-oBGADuUeepkLX2V3zxNNUstHvBTs/view?usp=sharing
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/1fs2-oBGADuUeepkLX2V3zxNNUstHvBTs/view?usp=sharing"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 30 - COAT OF MANY COLORS -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">30</div>
- </div>
-
- <div class="info">
-
- <div class="title">Coat Of Many Colors</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/dolly-partons-coat-of-many-colors?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/dolly-partons-coat-of-many-colors?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 31 - CIRCLE OF LOVE -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">31</div>
- </div>
-
- <div class="info">
-
- <div class="title">Circle Of Love</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/dolly-partons-christmas-of-many-colors-circle-of-love?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/dolly-partons-christmas-of-many-colors-circle-of-love?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 32 - CORALINE -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">32</div>
- </div>
-
- <div class="info">
-
- <div class="title">Coraline</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/coraline?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/coraline?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 33 - CAPTAIN AMERICA: CIVIL WAR -->
-
-<div class="card" data-category="movies">
-
- <div class="image-area">
- <div class="hot">HOT</div>
- <div class="link-icon">33</div>
- </div>
-
- <div class="info">
-
- <div class="title">Captain America: Civil War</div>
-
- <div class="url">
- https://sites.google.com/view/scholarvision/movies/captain-america-civil-war?authuser=0
- </div>
-
- <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://sites.google.com/view/scholarvision/movies/captain-america-civil-war?authuser=0"
- target="_blank"
- rel="noopener noreferrer">
- View more
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-<!-- LINK 34 - THE NIGHTMARE BEFORE CHRISTMAS -->
-
-<div class="card" data-category="movies">
-
  <div class="image-area" style="height:220px; margin:0; background:#000;">
-
- <iframe
- src="https://drive.google.com/file/d/18kPSz36s513USdqpGX76CiG30bTAW3iO/preview"
- width="100%"
- height="100%"
- allow="autoplay; fullscreen"
- style="border:0; border-radius:10px;">
- </iframe>
-
+ <iframe src="https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0" width="100%" height="100%" allow="autoplay; fullscreen" style="border:0; border-radius:10px;"></iframe>
  </div>
-
  <div class="info">
-
- <div class="title">
- The Nightmare Before Christmas
- </div>
-
- <div class="url">
- Google Drive Embedded Player
- </div>
-
+ <div class="title">Batman & Robin</div>
+ <div class="url">https://sites.google.com/view/scholarvision/movies/batman-forever?authuser=0</div>
  <div class="buttons">
-
- <button class="favorite" onclick="toggleFavorite(this)">
- <span class="heart">♡</span>
- Add to favorites
- </button>
-
- <a
- class="view-more"
- href="https://drive.google.com/file/d/18kPSz36s513USdqpGX76CiG30bTAW3iO/view"
- target="_blank"
- rel="noopener noreferrer">
- Open Fullscreen
- </a>
-
- </div>
-
- </div>
-
-</div>
-
-
-</div>
-
-</div>
-
-
-<script>
-
-
-/* =========================================
- THEME SWITCHING
-========================================= */
-
-function setTheme(theme) {
-
- document.body.classList.remove(
- "theme-cyan",
- "theme-red",
- "theme-purple",
- "theme-green",
- "theme-yellow",
- "theme-white"
- );
-
- document.body.classList.add(
- "theme-" + theme
- );
-
- localStorage.setItem(
- "selectedTheme",
- theme
- );
-
-}
-
-
-/* =========================================
- CUSTOM BACKGROUND
-========================================= */
-
-function setCustomBackground(event) {
-
- const file =
- event.target.files[0];
-
- if (!file) return;
-
- const reader =
- new FileReader();
-
- reader.onload =
- function(e) {
-
- const image =
- e.target.result;
-
- const bg =
- document.getElementById(
- "backgroundLayer"
- );
-
- const overlay =
- document.getElementById(
- "backgroundOverlay"
- );
-
- bg.style.backgroundImage =
- "url('" +
- image +
- "')";
-
- bg.style.backgroundSize =
- "cover";
-
- bg.style.backgroundPosition =
- "center center";
-
- bg.style.backgroundRepeat =
- "no-repeat";
-
- overlay.style.background =
- "rgba(0,0,0,0.45)";
-
- localStorage.setItem(
- "customBackground",
- image
- );
-
- document.getElementById(
- "removeBackground"
- ).style.display =
- "block";
-
- };
-
- reader.readAsDataURL(file);
-
-}
-
-
-/* =========================================
- REMOVE CUSTOM BACKGROUND
-========================================= */
-
-function removeCustomBackground() {
-
- const bg =
- document.getElementById(
- "backgroundLayer"
- );
-
- const overlay =
- document.getElementById(
- "backgroundOverlay"
- );
-
- bg.style.backgroundImage =
- "";
-
- overlay.style.background =
- "transparent";
-
- localStorage.removeItem(
- "customBackground"
- );
-
- document.getElementById(
- "removeBackground"
- ).style.display =
- "none";
-
-}
-
-
-/* =========================================
- FAVORITES
-========================================= */
-
-function toggleFavorite(button) {
-
- const heart =
- button.querySelector(
- ".heart"
- );
-
- if (
- heart.textContent === "♡"
- ) {
-
- heart.textContent =
- "♥";
-
- button.style.background =
- "var(--accent-soft)";
-
- button.style.borderColor =
- "var(--accent)";
-
- button.style.color =
- "var(--accent)";
-
- } else {
-
- heart.textContent =
- "♡";
-
- button.style.background =
- "var(--button)";
-
- button.style.borderColor =
- "var(--border)";
-
- button.style.color =
- "var(--text)";
-
- }
-
-}
-
-
-/* =========================================
- CATEGORY FILTER
-========================================= */
-
-const categoryButtons =
- document.querySelectorAll(
- ".btn"
- );
-
-const cards =
- document.querySelectorAll(
- ".card"
- );
-
-
-categoryButtons.forEach(
- function(button) {
-
- button.addEventListener(
- "click",
- function() {
-
- categoryButtons.forEach(
- function(btn) {
-
- btn.classList.remove(
- "active"
- );
-
- }
- );
-
- button.classList.add(
- "active"
- );
-
- const category =
- button.dataset.category;
-
- cards.forEach(
- function(card) {
-
- if (
- card.dataset.category ===
- category
- ) {
-
- card.style.display =
- "block";
-
- } else {
-
- card.style.display =
- "none";
-
- }
-
- }
- );
-
- }
- );
-
- }
-);
-
-
-/* =========================================
- SEARCH
-========================================= */
-
-const searchBar =
- document.getElementById(
- "searchBar"
- );
-
-
-searchBar.addEventListener(
- "input",
- function() {
-
- const search =
- searchBar.value
- .toLowerCase()
- .trim();
-
- cards.forEach(
- function(card) {
-
- const text =
- card.textContent
- .toLowerCase();
-
- if (
- text.includes(search)
- ) {
-
- card.style.display =
- "block";
-
- } else {
-
- card.style.display =
- "none";
-
- }
-
- }
- );
-
- }
-);
-
-
-/* =========================================
- LOAD SAVED SETTINGS
-========================================= */
-
-window.addEventListener(
- "load",
- function() {
-
- const savedTheme =
- localStorage.getItem(
- "selectedTheme"
- );
-
- if (savedTheme) {
-
- setTheme(
- savedTheme
- );
-
- }
-
- const savedBackground =
- localStorage.getItem(
- "customBackground"
- );
-
- if (savedBackground) {
-
- const bg =
- document.getElementById(
- "backgroundLayer"
- );
-
- const overlay =
- document.getElementById(
- "backgroundOverlay"
- );
-
- bg.style.backgroundImage =
- "url('" +
- savedBackground +
- "')";
-
- bg.style.backgroundSize =
- "cover";
-
- bg.style.backgroundPosition =
- "center center";
-
- bg.style.backgroundRepeat =
- "no-repeat";
-
- overlay.style.background =
- "rgba(0,0,0,0.45)";
-
- document.getElementById(
- "removeBackground"
- ).style.display =
- "block";
-
- }
-
- }
-);
-
-</script>
-
-</body>
-</html>
+ <button class="favorite" onclick="toggleFavorite(this)"><span class="heart">♡</span> Add to favorites</button>
+ 
