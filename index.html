@@ -12,8 +12,9 @@ body{margin:0;width:100%;height:100vh;overflow:hidden;background:#070910;color:w
 .overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,#05070de8,#080b1599,#05070de8)}
 .glow{position:fixed;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 65px var(--glow)}
 header{position:relative;width:100%;height:145px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px}
-.logo{position:absolute;left:28px;top:25px;font-size:13px;letter-spacing:5px;font-weight:bold}.logo span{color:var(--accent)}
-#clock{font-size:58px;font-weight:300;letter-spacing:7px;line-height:1.2;color:rgba(255,255,255,.82);-webkit-text-fill-color:rgba(255,255,255,.82);text-shadow:0 0 22px rgba(150,205,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:2px 17px 5px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.12)}
+.logo{position:absolute;left:28px;top:25px;font-size:13px;letter-spacing:5px;font-weight:bold}
+.logo span{color:var(--accent)}
+#clock{font-size:58px;font-weight:300;letter-spacing:7px;line-height:1.2;color:rgba(255,255,255,.82);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:2px 17px 5px;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.12)}
 .topbuttons{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px;width:min(540px,90%);padding:7px;border:1px solid #ffffff35;border-radius:50px;background:#ffffff0c;backdrop-filter:blur(20px)}
 .tab{flex:1;min-width:0;padding:13px 10px;border:0;border-radius:40px;background:transparent;color:#ccc;font-size:12px;letter-spacing:2px;cursor:pointer}
 .tab.active{background:var(--accent);color:#07101b;font-weight:bold;box-shadow:0 0 20px var(--glow)}
@@ -41,19 +42,22 @@ main.queue-closed{grid-template-columns:0 1fr}
 .artist{color:#bbb;font-size:13px;margin-top:8px}
 .lyrics{margin-top:25px;min-height:35px;font-size:17px;text-shadow:0 0 15px var(--glow)}
 #youtubePanel,#spotifyPanel{display:none;width:min(850px,95%);max-height:100%;overflow-y:auto}
-#youtubePanel.show,#spotifyPanel.show{display:block}
-#youtubeFrame{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#050505;box-shadow:0 0 30px var(--glow);margin-top:12px}
-.searchrow{display:flex;gap:8px;margin-bottom:12px}
+.searchrow{display:flex;gap:8px;margin:12px 0}
 .searchrow input{flex:1;min-width:0;padding:13px;border:1px solid #ffffff44;border-radius:25px;background:#ffffff15;color:white;outline:none}
+.searchrow input::placeholder{color:#aaa}
 .searchrow button,.actionbtn{padding:12px 17px;border:0;border-radius:25px;background:var(--accent);color:#07101b;font-weight:bold;cursor:pointer}
-.spotifybox{padding:25px;border:1px solid #ffffff30;border-radius:18px;background:#ffffff10}
-.spotifybox button{border:0;border-radius:30px;padding:13px 25px;background:#1ed760;color:#07100a;font-weight:bold;cursor:pointer}
+.keyrow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.keyrow input{flex:1;min-width:0;padding:13px;border:1px solid #ffffff44;border-radius:25px;background:#ffffff15;color:white;outline:none}
+.keyrow button{padding:12px 17px;border:0;border-radius:25px;background:#ffffff20;border:1px solid #ffffff40;color:white;cursor:pointer}
+.status{font-size:12px;color:#ccc;line-height:1.5}
+#youtubeFrame{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#050505;box-shadow:0 0 30px var(--glow);margin-top:12px}
 #youtubeResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;text-align:left;margin-top:12px}
 .videoresult{padding:8px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff10;color:white;text-align:left;cursor:pointer;min-width:0}
 .videoresult img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .videoresult strong{display:block;font-size:12px;margin-top:7px;line-height:1.35}
 .videoresult small{display:block;color:#aaa;margin-top:5px}
-.status{font-size:12px;color:#ccc;line-height:1.5}
+.spotifybox{padding:25px;border:1px solid #ffffff30;border-radius:18px;background:#ffffff10}
+.spotifybox button{border:0;border-radius:30px;padding:13px 25px;background:#1ed760;color:#07100a;font-weight:bold;cursor:pointer}
 .bottom{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(850px,94%);padding:15px 22px;border-radius:20px;border:1px solid #ffffff30;background:#151820d9;backdrop-filter:blur(25px);z-index:6}
 .progress{height:4px;background:#ffffff35;border-radius:10px;margin-bottom:15px;cursor:pointer}
 #fill{height:100%;width:0%;background:var(--accent);border-radius:10px}
@@ -84,12 +88,15 @@ main.queue-closed{grid-template-columns:0 1fr}
  .controls button{font-size:17px}
  #play{width:42px;height:42px}
  #youtubePanel,#spotifyPanel{width:100%}
- .searchrow button{padding:10px}
+ .searchrow button,.keyrow button{padding:10px}
 }
 </style>
 </head>
 <body>
-<img id="bg" alt=""><div class="overlay"></div><div class="glow"></div>
+<img id="bg" alt="">
+<div class="overlay"></div>
+<div class="glow"></div>
+
 <header>
  <div class="logo">AFTER<span>GLOW</span></div>
  <div id="clock">00:00</div>
@@ -100,6 +107,7 @@ main.queue-closed{grid-template-columns:0 1fr}
   <button class="tab" id="youtubeTab" onclick="showTab('youtube')">YOUTUBE</button>
  </div>
 </header>
+
 <main id="layout">
  <aside class="queue">
   <div class="queuehead">
@@ -114,6 +122,7 @@ main.queue-closed{grid-template-columns:0 1fr}
   </div>
  </aside>
  <button class="openqueue" onclick="toggleQueue()">›</button>
+
  <section class="center">
   <div id="myPanel">
    <div class="now">NOW PLAYING</div>
@@ -144,13 +153,25 @@ main.queue-closed{grid-template-columns:0 1fr}
 
   <div id="youtubePanel">
    <div class="now">YOUTUBE MUSIC VIDEOS</div>
+
+   <div class="keyrow">
+    <input id="youtubeApiKey" type="password"
+     placeholder="Enter your YouTube API key"
+     autocomplete="off">
+    <button onclick="saveYouTubeKey()">SAVE KEY</button>
+   </div>
+   <p class="status" id="keyStatus">Enter your API key here on the website.</p>
+
    <div class="searchrow">
     <input id="youtubeSearch" placeholder="Search for a song or music video">
     <button onclick="searchYouTube()">SEARCH</button>
    </div>
+
    <p id="youtubeStatus" class="status">Enter a song or artist to search YouTube.</p>
    <div id="youtubeResults"></div>
-   <iframe id="youtubeFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+   <iframe id="youtubeFrame" title="YouTube player"
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen></iframe>
   </div>
  </section>
 </main>
@@ -173,10 +194,7 @@ main.queue-closed{grid-template-columns:0 1fr}
 <audio id="audio"></audio>
 
 <script>
-/* Replace this with a NEW restricted YouTube API key. */
-const YOUTUBE_API_KEY = "PASTE_YOUR_YOUTUBE_API_KEY_HERE";
-
-/* Spotify: enter your Spotify app Client ID and exact GitHub Pages redirect URI. */
+/* SPOTIFY SETTINGS */
 const SPOTIFY_CLIENT_ID = "PASTE_YOUR_SPOTIFY_CLIENT_ID_HERE";
 const SPOTIFY_REDIRECT_URI = "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/";
 const SPOTIFY_SCOPES = [
@@ -192,8 +210,6 @@ let songs = [];
 let index = 0;
 let repeat = false;
 let queueClosed = false;
-let currentTab = 'my';
-let youtubeVideoId = null;
 let spotifyToken = null;
 let spotifyPlayer = null;
 let spotifyDeviceId = null;
@@ -201,86 +217,90 @@ let spotifyDeviceId = null;
 function updateClock(){
  const d = new Date();
  document.getElementById('clock').textContent =
-  d.toLocaleTimeString([], {
-   hour:'2-digit',
-   minute:'2-digit',
-   hour12:false
+  d.toLocaleTimeString([],{
+   hour:'2-digit',minute:'2-digit',hour12:false
   });
 }
 updateClock();
 setInterval(updateClock,1000);
 
+/* API KEY INPUT ON THE WEBSITE */
+function saveYouTubeKey(){
+ const key = document.getElementById('youtubeApiKey').value.trim();
+
+ if(!key){
+  document.getElementById('keyStatus').textContent =
+   'Please enter your API key first.';
+  return;
+ }
+
+ sessionStorage.setItem('afterglow_youtube_key',key);
+ document.getElementById('youtubeApiKey').value = '';
+
+ document.getElementById('keyStatus').textContent =
+  'API key saved for this browser session!';
+}
+
+function getYouTubeKey(){
+ return sessionStorage.getItem('afterglow_youtube_key') || '';
+}
+
 function stopLocal(){
  audio.pause();
- document.getElementById('play').textContent = '▶';
+ document.getElementById('play').textContent='▶';
 }
 
 function stopYouTube(){
- document.getElementById('youtubeFrame').src = '';
- youtubeVideoId = null;
+ document.getElementById('youtubeFrame').src='';
 }
 
 function toggleQueue(){
- queueClosed = !queueClosed;
+ queueClosed=!queueClosed;
  document.getElementById('layout').classList.toggle('queue-closed',queueClosed);
 }
 
 function showTab(tab){
- if(tab !== 'my') stopLocal();
- if(tab !== 'youtube') stopYouTube();
-
- currentTab = tab;
+ if(tab!=='my') stopLocal();
+ if(tab!=='youtube') stopYouTube();
 
  ['my','spotify','youtube'].forEach(t=>{
   document.getElementById(t+'Panel').style.display =
-   t === tab ? 'block' : 'none';
-  document.getElementById(t+'Tab').classList.toggle('active',t === tab);
+   t===tab?'block':'none';
+  document.getElementById(t+'Tab').classList.toggle('active',t===tab);
  });
 }
 
-document.getElementById('files').onchange = e=>{
- const added = [...e.target.files];
-
+document.getElementById('files').onchange=e=>{
+ const added=[...e.target.files];
  added.forEach(file=>{
   songs.push({
    name:file.name.replace(/\.[^.]+$/,''),
    url:URL.createObjectURL(file)
   });
  });
-
  renderQueue();
-
- if(added.length && songs.length === added.length){
-  loadSong(0);
- }
-
- e.target.value = '';
+ if(added.length && songs.length===added.length) loadSong(0);
+ e.target.value='';
 };
 
 function loadSong(i){
- if(!songs.length) return;
-
+ if(!songs.length)return;
  showTab('my');
- index = (i + songs.length) % songs.length;
- audio.src = songs[index].url;
-
- document.getElementById('song').textContent = songs[index].name;
- document.getElementById('artist').textContent = 'LOCAL MUSIC';
- document.getElementById('play').textContent = 'Ⅱ';
-
- audio.play().catch(()=>{
-  document.getElementById('play').textContent = '▶';
- });
-
+ index=(i+songs.length)%songs.length;
+ audio.src=songs[index].url;
+ document.getElementById('song').textContent=songs[index].name;
+ document.getElementById('artist').textContent='LOCAL MUSIC';
+ document.getElementById('play').textContent='Ⅱ';
+ audio.play().catch(()=>document.getElementById('play').textContent='▶');
  renderQueue();
 }
 
 function renderQueue(){
- document.getElementById('queueList').innerHTML = songs.map((s,i)=>`
-  <div class="track ${i === index ? 'active' : ''}" onclick="loadSong(${i})">
+ document.getElementById('queueList').innerHTML=songs.map((s,i)=>`
+  <div class="track ${i===index?'active':''}" onclick="loadSong(${i})">
    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100">
    <div>${escapeHTML(s.name)}
-    <small>${i === index ? 'NOW PLAYING' : 'UP NEXT'}</small>
+    <small>${i===index?'NOW PLAYING':'UP NEXT'}</small>
    </div>
   </div>
  `).join('');
@@ -288,97 +308,77 @@ function renderQueue(){
 
 function escapeHTML(s){
  return s.replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
 
 function togglePlay(){
- if(!audio.src) return;
-
+ if(!audio.src)return;
  if(audio.paused){
   audio.play();
-  document.getElementById('play').textContent = 'Ⅱ';
+  document.getElementById('play').textContent='Ⅱ';
  }else{
   audio.pause();
-  document.getElementById('play').textContent = '▶';
+  document.getElementById('play').textContent='▶';
  }
 }
 
 function next(){
- if(songs.length) loadSong(index+1);
+ if(songs.length)loadSong(index+1);
 }
 
 function previous(){
- if(audio.currentTime > 3){
-  audio.currentTime = 0;
- }else if(songs.length){
-  loadSong(index-1);
- }
+ if(audio.currentTime>3)audio.currentTime=0;
+ else if(songs.length)loadSong(index-1);
 }
 
 function toggleRepeat(){
- repeat = !repeat;
- audio.loop = repeat;
+ repeat=!repeat;
+ audio.loop=repeat;
 }
 
-audio.onended = ()=>{
- if(!repeat) next();
-};
+audio.onended=()=>{if(!repeat)next()};
+audio.onpause=()=>document.getElementById('play').textContent='▶';
+audio.onplay=()=>document.getElementById('play').textContent='Ⅱ';
 
-audio.onpause = ()=>{
- document.getElementById('play').textContent = '▶';
-};
-
-audio.onplay = ()=>{
- document.getElementById('play').textContent = 'Ⅱ';
-};
-
-audio.ontimeupdate = ()=>{
- if(!audio.duration) return;
-
- document.getElementById('fill').style.width =
-  (audio.currentTime / audio.duration * 100) + '%';
-
- document.getElementById('current').textContent = fmt(audio.currentTime);
- document.getElementById('duration').textContent = fmt(audio.duration);
+audio.ontimeupdate=()=>{
+ if(!audio.duration)return;
+ document.getElementById('fill').style.width=
+  (audio.currentTime/audio.duration*100)+'%';
+ document.getElementById('current').textContent=fmt(audio.currentTime);
+ document.getElementById('duration').textContent=fmt(audio.duration);
 };
 
 function fmt(s){
- return Math.floor(s/60) + ':' +
-  String(Math.floor(s%60)).padStart(2,'0');
+ return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 }
 
 function seek(e){
- if(!audio.duration) return;
-
- const r = e.currentTarget.getBoundingClientRect();
- audio.currentTime = ((e.clientX-r.left)/r.width) * audio.duration;
+ if(!audio.duration)return;
+ const r=e.currentTarget.getBoundingClientRect();
+ audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;
 }
 
-/* YOUTUBE SEARCH AND IN-PAGE VIDEO PLAYER */
+/* YOUTUBE SEARCH AND IN-PAGE PLAYER */
 async function searchYouTube(){
- const q = document.getElementById('youtubeSearch').value.trim();
- const status = document.getElementById('youtubeStatus');
- const results = document.getElementById('youtubeResults');
+ const q=document.getElementById('youtubeSearch').value.trim();
+ const status=document.getElementById('youtubeStatus');
+ const results=document.getElementById('youtubeResults');
+ const YOUTUBE_API_KEY=getYouTubeKey();
 
- if(!q) return;
+ if(!q)return;
 
- if(!YOUTUBE_API_KEY || YOUTUBE_API_KEY.includes('PASTE_')){
-  status.textContent = 'Add your YouTube API key in the YOUTUBE_API_KEY setting.';
+ if(!YOUTUBE_API_KEY){
+  status.textContent='Enter your API key in the box above first.';
   return;
  }
 
- status.textContent = 'Searching YouTube…';
- results.innerHTML = '';
+ status.textContent='Searching YouTube…';
+ results.innerHTML='';
 
  try{
-  const url = new URL('https://www.googleapis.com/youtube/v3/search');
-
-  url.search = new URLSearchParams({
+  const url=new URL('https://www.googleapis.com/youtube/v3/search');
+  url.search=new URLSearchParams({
    part:'snippet',
    type:'video',
    maxResults:'12',
@@ -386,38 +386,44 @@ async function searchYouTube(){
    key:YOUTUBE_API_KEY
   }).toString();
 
-  const response = await fetch(url);
-  const data = await response.json();
+  const response=await fetch(url);
+  const data=await response.json();
 
   if(!response.ok){
-   throw new Error(data.error?.message || 'YouTube search failed.');
+   throw new Error(data.error?.message||'YouTube search failed.');
   }
 
   if(!data.items?.length){
-   status.textContent = 'No videos found. Try another search.';
+   status.textContent='No videos found. Try another search.';
    return;
   }
 
-  status.textContent = 'Choose a video to play inside AFTERGLOW.';
+  status.textContent='Choose a video to play inside AFTERGLOW.';
 
-  results.innerHTML = data.items.map(v=>{
-   const id = v.id.videoId;
-   const sn = v.snippet;
+  data.items.forEach(v=>{
+   const id=v.id.videoId;
+   const sn=v.snippet;
+   const button=document.createElement('button');
+   button.className='videoresult';
 
-   return `
-    <button class="videoresult"
-     onclick="playYouTube('${id}',${JSON.stringify(sn.title).replace(/</g,'\\u003c')},${JSON.stringify(sn.channelTitle).replace(/</g,'\\u003c')})">
-     <img src="${sn.thumbnails.medium.url}" alt="">
-     <strong>${escapeHTML(sn.title)}</strong>
-     <small>${escapeHTML(sn.channelTitle)}</small>
-    </button>
-   `;
-  }).join('');
+   const img=document.createElement('img');
+   img.src=sn.thumbnails.medium.url;
+   img.alt='';
+
+   const title=document.createElement('strong');
+   title.textContent=sn.title;
+
+   const channel=document.createElement('small');
+   channel.textContent=sn.channelTitle;
+
+   button.append(img,title,channel);
+   button.onclick=()=>playYouTube(id,sn.title,sn.channelTitle);
+   results.appendChild(button);
+  });
 
  }catch(err){
-  status.textContent =
-   'YouTube error: ' + err.message +
-   '. Check your API key restrictions and make sure YouTube Data API v3 is enabled.';
+  status.textContent='YouTube error: '+err.message+
+   '. Check your API key and YouTube Data API v3 settings.';
  }
 }
 
@@ -425,54 +431,48 @@ function playYouTube(id,title,channel){
  stopLocal();
  showTab('youtube');
 
- youtubeVideoId = id;
+ document.getElementById('youtubeFrame').src=
+  'https://www.youtube-nocookie.com/embed/'+
+  encodeURIComponent(id)+'?autoplay=1&rel=0';
 
- document.getElementById('youtubeFrame').src =
-  'https://www.youtube-nocookie.com/embed/' +
-  encodeURIComponent(id) + '?autoplay=1&rel=0';
-
- document.getElementById('song').textContent = title;
- document.getElementById('artist').textContent = channel;
- document.getElementById('youtubeStatus').textContent =
-  'Playing selected YouTube video in AFTERGLOW.';
+ document.getElementById('song').textContent=title;
+ document.getElementById('artist').textContent=channel;
+ document.getElementById('youtubeStatus').textContent=
+  'Playing selected YouTube video inside AFTERGLOW.';
 }
 
 document.getElementById('youtubeSearch').addEventListener('keydown',e=>{
- if(e.key === 'Enter') searchYouTube();
+ if(e.key==='Enter')searchYouTube();
 });
 
-/* SPOTIFY PKCE LOGIN */
+/* SPOTIFY LOGIN */
 function base64url(bytes){
  return btoa(String.fromCharCode(...new Uint8Array(bytes)))
-  .replace(/\+/g,'-')
-  .replace(/\//g,'_')
-  .replace(/=+$/,'');
+  .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 
 async function connectSpotify(){
- const status = document.getElementById('spotifyStatus');
+ const status=document.getElementById('spotifyStatus');
 
- if(SPOTIFY_CLIENT_ID.includes('PASTE_') ||
+ if(SPOTIFY_CLIENT_ID.includes('PASTE_')||
     SPOTIFY_REDIRECT_URI.includes('YOUR-USERNAME')){
-  status.textContent =
-   'Add your Spotify Client ID and exact registered redirect URI in the settings at the top of this script.';
+  status.textContent='Add your Spotify Client ID and exact registered redirect URI in the script settings.';
   return;
  }
 
  try{
-  const verifier = Array.from(
+  const verifier=Array.from(
    crypto.getRandomValues(new Uint8Array(64)),
    b=>('0'+b.toString(16)).slice(-2)
   ).join('');
 
-  const digest = await crypto.subtle.digest(
-   'SHA-256',
-   new TextEncoder().encode(verifier)
+  const digest=await crypto.subtle.digest(
+   'SHA-256',new TextEncoder().encode(verifier)
   );
 
   sessionStorage.setItem('spotify_verifier',verifier);
 
-  const params = new URLSearchParams({
+  const params=new URLSearchParams({
    client_id:SPOTIFY_CLIENT_ID,
    response_type:'code',
    redirect_uri:SPOTIFY_REDIRECT_URI,
@@ -481,29 +481,25 @@ async function connectSpotify(){
    code_challenge:base64url(digest)
   });
 
-  location.href =
-   'https://accounts.spotify.com/authorize?' + params.toString();
-
+  location.href='https://accounts.spotify.com/authorize?'+params.toString();
  }catch(e){
-  status.textContent = 'Spotify sign-in could not start: ' + e.message;
+  status.textContent='Spotify sign-in could not start: '+e.message;
  }
 }
 
 async function handleSpotifyCallback(){
- const params = new URLSearchParams(location.search);
- const code = params.get('code');
+ const params=new URLSearchParams(location.search);
+ const code=params.get('code');
+ if(!code)return;
 
- if(!code) return;
-
- const status = document.getElementById('spotifyStatus');
- const verifier = sessionStorage.getItem('spotify_verifier');
-
- if(!verifier) return;
+ const status=document.getElementById('spotifyStatus');
+ const verifier=sessionStorage.getItem('spotify_verifier');
+ if(!verifier)return;
 
  history.replaceState({},document.title,location.pathname);
 
  try{
-  const body = new URLSearchParams({
+  const body=new URLSearchParams({
    client_id:SPOTIFY_CLIENT_ID,
    grant_type:'authorization_code',
    code:code,
@@ -511,65 +507,54 @@ async function handleSpotifyCallback(){
    code_verifier:verifier
   });
 
-  const res = await fetch('https://accounts.spotify.com/api/token',{
+  const res=await fetch('https://accounts.spotify.com/api/token',{
    method:'POST',
-   headers:{
-    'Content-Type':'application/x-www-form-urlencoded'
-   },
+   headers:{'Content-Type':'application/x-www-form-urlencoded'},
    body:body
   });
 
-  const data = await res.json();
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error_description||data.error);
 
-  if(!res.ok){
-   throw new Error(data.error_description || data.error);
-  }
-
-  spotifyToken = data.access_token;
+  spotifyToken=data.access_token;
   sessionStorage.setItem('spotify_access_token',spotifyToken);
-
-  status.textContent =
-   'Spotify connected. Loading the player…';
-
-  document.getElementById('spotifyControls').style.display = 'block';
+  status.textContent='Spotify connected. Loading player…';
+  document.getElementById('spotifyControls').style.display='block';
   loadSpotifySDK();
-
  }catch(e){
-  status.textContent = 'Spotify connection error: ' + e.message;
+  status.textContent='Spotify connection error: '+e.message;
  }
 }
 
 function loadSpotifySDK(){
- if(document.getElementById('spotify-sdk')) return;
-
- const s = document.createElement('script');
- s.id = 'spotify-sdk';
- s.src = 'https://sdk.scdn.co/spotify-player.js';
+ if(document.getElementById('spotify-sdk'))return;
+ const s=document.createElement('script');
+ s.id='spotify-sdk';
+ s.src='https://sdk.scdn.co/spotify-player.js';
  document.body.appendChild(s);
 }
 
-window.onSpotifyWebPlaybackSDKReady = ()=>{
- if(!spotifyToken) return;
+window.onSpotifyWebPlaybackSDKReady=()=>{
+ if(!spotifyToken)return;
 
- spotifyPlayer = new Spotify.Player({
+ spotifyPlayer=new Spotify.Player({
   name:'AFTERGLOW',
   getOAuthToken:cb=>cb(spotifyToken),
   volume:0.7
  });
 
  spotifyPlayer.addListener('ready',({device_id})=>{
-  spotifyDeviceId = device_id;
-
-  document.getElementById('spotifyStatus').textContent =
-   'Spotify connected. AFTERGLOW player is ready. Start playback from Spotify or your available device.';
+  spotifyDeviceId=device_id;
+  document.getElementById('spotifyStatus').textContent=
+   'Spotify connected. AFTERGLOW player is ready.';
  });
 
  spotifyPlayer.addListener('initialization_error',e=>{
-  document.getElementById('spotifyStatus').textContent = e.message;
+  document.getElementById('spotifyStatus').textContent=e.message;
  });
 
  spotifyPlayer.addListener('authentication_error',e=>{
-  document.getElementById('spotifyStatus').textContent =
+  document.getElementById('spotifyStatus').textContent=
    'Spotify session expired. Reconnect Spotify.';
  });
 
@@ -577,31 +562,25 @@ window.onSpotifyWebPlaybackSDKReady = ()=>{
 };
 
 async function spotifyCommand(action){
- if(!spotifyPlayer) return;
+ if(!spotifyPlayer)return;
 
  try{
-  if(action === 'toggle'){
-   await spotifyPlayer.togglePlay();
-  }else if(action === 'next'){
-   await spotifyPlayer.nextTrack();
-  }else{
-   await spotifyPlayer.previousTrack();
-  }
+  if(action==='toggle')await spotifyPlayer.togglePlay();
+  else if(action==='next')await spotifyPlayer.nextTrack();
+  else await spotifyPlayer.previousTrack();
  }catch(e){
-  document.getElementById('spotifyStatus').textContent =
-   'Spotify control error: ' + e.message;
+  document.getElementById('spotifyStatus').textContent=
+   'Spotify control error: '+e.message;
  }
 }
 
-/* RESTORE SPOTIFY SESSION */
 (async()=>{
- spotifyToken = sessionStorage.getItem('spotify_access_token');
+ spotifyToken=sessionStorage.getItem('spotify_access_token');
 
  if(spotifyToken){
-  document.getElementById('spotifyStatus').textContent =
+  document.getElementById('spotifyStatus').textContent=
    'Spotify session found. Loading player…';
-
-  document.getElementById('spotifyControls').style.display = 'block';
+  document.getElementById('spotifyControls').style.display='block';
   loadSpotifySDK();
  }
 
