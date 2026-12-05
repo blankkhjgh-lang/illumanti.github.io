@@ -4,560 +4,108 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AFTERGLOW</title>
-
 <style>
 *{box-sizing:border-box}
-
-:root{
- --accent:#65baff;
- --glow:rgba(70,170,255,.55);
-}
-
-body{
- margin:0;
- width:100%;
- height:100vh;
- overflow:hidden;
- background:#070910;
- color:white;
- font-family:Arial,sans-serif;
-}
-
-#bg{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- object-fit:cover;
- z-index:-3;
- filter:blur(3px) brightness(.55);
-}
-
-.overlay{
- position:fixed;
- inset:0;
- z-index:-2;
- background:linear-gradient(90deg,#05070de8,#080b1599,#05070de8);
-}
-
-.glow{
- position:fixed;
- inset:0;
- pointer-events:none;
- z-index:5;
- box-shadow:inset 0 0 65px var(--glow);
-}
-
-header{
- position:relative;
- width:100%;
- height:145px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:flex-start;
- padding-top:8px;
-}
-
-.logo{
- position:absolute;
- left:28px;
- top:25px;
- font-size:13px;
- letter-spacing:5px;
- font-weight:bold;
-}
-
-.logo span{color:var(--accent)}
-
-#clock{
- font-size:58px;
- font-weight:300;
- letter-spacing:7px;
- line-height:1.2;
- text-shadow:0 0 25px var(--glow);
-}
-
-.topbuttons{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:12px;
- margin-top:10px;
- width:min(540px,90%);
- padding:7px;
- border:1px solid #ffffff35;
- border-radius:50px;
- background:#ffffff0c;
- backdrop-filter:blur(20px);
-}
-
-.tab{
- flex:1;
- min-width:0;
- padding:13px 10px;
- border:0;
- border-radius:40px;
- background:transparent;
- color:#ccc;
- font-size:12px;
- letter-spacing:2px;
- cursor:pointer;
-}
-
-.tab.active{
- background:var(--accent);
- color:#07101b;
- font-weight:bold;
- box-shadow:0 0 20px var(--glow);
-}
-
-.addmusic{
- position:absolute;
- right:25px;
- top:25px;
- border:1px solid #ffffff55;
- border-radius:30px;
- background:#ffffff12;
- color:white;
- padding:12px 17px;
- font-size:11px;
- letter-spacing:1px;
- cursor:pointer;
-}
-
-main{
- height:calc(100vh - 145px);
- display:grid;
- grid-template-columns:270px 1fr;
- gap:25px;
- padding:10px 30px 125px;
- transition:grid-template-columns .3s;
-}
-
-main.queue-closed{
- grid-template-columns:0 1fr;
-}
-
-.queue{
- position:relative;
- height:fit-content;
- max-height:65vh;
- overflow-y:auto;
- border:1px solid #ffffff28;
- border-radius:22px;
- padding:20px;
- background:#ffffff10;
- backdrop-filter:blur(25px);
- transition:opacity .25s,transform .25s;
-}
-
-.queue-closed .queue{
- opacity:0;
- transform:translateX(-110%);
- pointer-events:none;
-}
-
-.queuehead{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
- margin-bottom:18px;
-}
-
-.heading{
- font-size:12px;
- letter-spacing:3px;
- color:#ccc;
-}
-
-.collapse{
- width:34px;
- height:34px;
- flex-shrink:0;
- border:1px solid #ffffff44;
- border-radius:50%;
- background:#ffffff15;
- color:white;
- font-size:17px;
- cursor:pointer;
-}
-
-.openqueue{
- display:none;
- position:fixed;
- left:0;
- top:48%;
- z-index:8;
- padding:18px 10px;
- border:1px solid #ffffff44;
- border-radius:0 15px 15px 0;
- background:#202733dd;
- color:white;
- cursor:pointer;
-}
-
+:root{--accent:#65baff;--glow:rgba(70,170,255,.55)}
+body{margin:0;width:100%;height:100vh;overflow:hidden;background:#070910;color:white;font-family:Arial,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:blur(3px) brightness(.55)}
+.overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,#05070de8,#080b1599,#05070de8)}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 65px var(--glow)}
+header{position:relative;width:100%;height:145px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px}
+.logo{position:absolute;left:28px;top:25px;font-size:13px;letter-spacing:5px;font-weight:bold}.logo span{color:var(--accent)}
+#clock{font-size:58px;font-weight:300;letter-spacing:7px;line-height:1.2;color:rgba(255,255,255,.82);-webkit-text-fill-color:rgba(255,255,255,.82);text-shadow:0 0 22px rgba(150,205,255,.28);background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:2px 17px 5px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 28px rgba(0,0,0,.12)}
+.topbuttons{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:10px;width:min(540px,90%);padding:7px;border:1px solid #ffffff35;border-radius:50px;background:#ffffff0c;backdrop-filter:blur(20px)}
+.tab{flex:1;min-width:0;padding:13px 10px;border:0;border-radius:40px;background:transparent;color:#ccc;font-size:12px;letter-spacing:2px;cursor:pointer}
+.tab.active{background:var(--accent);color:#07101b;font-weight:bold;box-shadow:0 0 20px var(--glow)}
+.addmusic{position:absolute;right:25px;top:25px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff12;color:white;padding:12px 17px;font-size:11px;letter-spacing:1px;cursor:pointer}
+main{height:calc(100vh - 145px);display:grid;grid-template-columns:270px 1fr;gap:25px;padding:10px 30px 125px;transition:grid-template-columns .3s}
+main.queue-closed{grid-template-columns:0 1fr}
+.queue{position:relative;height:fit-content;max-height:65vh;overflow-y:auto;border:1px solid #ffffff28;border-radius:22px;padding:20px;background:#ffffff10;backdrop-filter:blur(25px);transition:opacity .25s,transform .25s}
+.queue-closed .queue{opacity:0;transform:translateX(-110%);pointer-events:none}
+.queuehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+.heading{font-size:12px;letter-spacing:3px;color:#ccc}
+.collapse{width:34px;height:34px;flex-shrink:0;border:1px solid #ffffff44;border-radius:50%;background:#ffffff15;color:white;font-size:17px;cursor:pointer}
+.openqueue{display:none;position:fixed;left:0;top:48%;z-index:8;padding:18px 10px;border:1px solid #ffffff44;border-radius:0 15px 15px 0;background:#202733dd;color:white;cursor:pointer}
 .queue-closed .openqueue{display:block}
-
-.track{
- display:flex;
- align-items:center;
- gap:11px;
- padding:10px;
- border-radius:12px;
- cursor:pointer;
-}
-
-.track:hover,.track.active{
- background:#ffffff20;
-}
-
-.track img{
- width:42px;
- height:42px;
- border-radius:8px;
- object-fit:cover;
-}
-
-.track div{
- min-width:0;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
- font-size:12px;
-}
-
-.track small{
- display:block;
- color:#aaa;
- margin-top:5px;
- font-size:10px;
-}
-
-.center{
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- min-width:0;
- text-align:center;
- position:relative;
-}
-
-.now{
- color:#aaa;
- font-size:11px;
- letter-spacing:5px;
- margin-bottom:25px;
-}
-
-.carousel{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:14px;
- width:100%;
-}
-
-.album{
- width:145px;
- height:210px;
- object-fit:cover;
- border-radius:14px;
- opacity:.45;
- filter:brightness(.6);
-}
-
-.album.active{
- width:250px;
- height:300px;
- opacity:1;
- filter:brightness(1);
- box-shadow:0 0 35px var(--glow);
-}
-
-.songname{
- font-size:28px;
- font-weight:bold;
- margin-top:25px;
-}
-
-.artist{
- color:#bbb;
- font-size:13px;
- margin-top:8px;
-}
-
-.lyrics{
- margin-top:25px;
- min-height:35px;
- font-size:17px;
- text-shadow:0 0 15px var(--glow);
-}
-
-#youtubePanel,#spotifyPanel{
- display:none;
- width:min(850px,95%);
-}
-
+.track{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;cursor:pointer}
+.track:hover,.track.active{background:#ffffff20}
+.track img{width:42px;height:42px;border-radius:8px;object-fit:cover}
+.track div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.track small{display:block;color:#aaa;margin-top:5px;font-size:10px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center;position:relative;overflow-y:auto}
+.now{color:#aaa;font-size:11px;letter-spacing:5px;margin-bottom:25px}
+.carousel{display:flex;justify-content:center;align-items:center;gap:14px;width:100%}
+.album{width:145px;height:210px;object-fit:cover;border-radius:14px;opacity:.45;filter:brightness(.6)}
+.album.active{width:250px;height:300px;opacity:1;filter:brightness(1);box-shadow:0 0 35px var(--glow)}
+.songname{font-size:28px;font-weight:bold;margin-top:25px}
+.artist{color:#bbb;font-size:13px;margin-top:8px}
+.lyrics{margin-top:25px;min-height:35px;font-size:17px;text-shadow:0 0 15px var(--glow)}
+#youtubePanel,#spotifyPanel{display:none;width:min(850px,95%);max-height:100%;overflow-y:auto}
 #youtubePanel.show,#spotifyPanel.show{display:block}
-
-#youtubeFrame{
- width:100%;
- aspect-ratio:16/9;
- border:0;
- border-radius:15px;
- background:#050505;
- box-shadow:0 0 30px var(--glow);
-}
-
-.searchrow{
- display:flex;
- gap:8px;
- margin-bottom:12px;
-}
-
-.searchrow input{
- flex:1;
- min-width:0;
- padding:13px;
- border:1px solid #ffffff44;
- border-radius:25px;
- background:#ffffff15;
- color:white;
- outline:none;
-}
-
-.searchrow button{
- padding:12px 17px;
- border:0;
- border-radius:25px;
- background:var(--accent);
- color:#07101b;
- font-weight:bold;
- cursor:pointer;
-}
-
-.spotifybox{
- padding:25px;
- border:1px solid #ffffff30;
- border-radius:18px;
- background:#ffffff10;
-}
-
-.spotifybox button{
- border:0;
- border-radius:30px;
- padding:13px 25px;
- background:#1ed760;
- color:#07100a;
- font-weight:bold;
- cursor:pointer;
-}
-
-.bottom{
- position:fixed;
- bottom:15px;
- left:50%;
- transform:translateX(-50%);
- width:min(850px,94%);
- padding:15px 22px;
- border-radius:20px;
- border:1px solid #ffffff30;
- background:#151820d9;
- backdrop-filter:blur(25px);
- z-index:6;
-}
-
-.progress{
- height:4px;
- background:#ffffff35;
- border-radius:10px;
- margin-bottom:15px;
- cursor:pointer;
-}
-
-#fill{
- height:100%;
- width:0%;
- background:var(--accent);
- border-radius:10px;
-}
-
-.controls{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:22px;
-}
-
-.controls button{
- border:0;
- background:transparent;
- color:white;
- font-size:19px;
- cursor:pointer;
-}
-
-#play{
- width:45px;
- height:45px;
- border-radius:50%;
- background:var(--accent);
- color:#07101b;
-}
-
-.time{
- color:#aaa;
- font-size:10px;
-}
-
+#youtubeFrame{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#050505;box-shadow:0 0 30px var(--glow);margin-top:12px}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}
+.searchrow input{flex:1;min-width:0;padding:13px;border:1px solid #ffffff44;border-radius:25px;background:#ffffff15;color:white;outline:none}
+.searchrow button,.actionbtn{padding:12px 17px;border:0;border-radius:25px;background:var(--accent);color:#07101b;font-weight:bold;cursor:pointer}
+.spotifybox{padding:25px;border:1px solid #ffffff30;border-radius:18px;background:#ffffff10}
+.spotifybox button{border:0;border-radius:30px;padding:13px 25px;background:#1ed760;color:#07100a;font-weight:bold;cursor:pointer}
+#youtubeResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;text-align:left;margin-top:12px}
+.videoresult{padding:8px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff10;color:white;text-align:left;cursor:pointer;min-width:0}
+.videoresult img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.videoresult strong{display:block;font-size:12px;margin-top:7px;line-height:1.35}
+.videoresult small{display:block;color:#aaa;margin-top:5px}
+.status{font-size:12px;color:#ccc;line-height:1.5}
+.bottom{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(850px,94%);padding:15px 22px;border-radius:20px;border:1px solid #ffffff30;background:#151820d9;backdrop-filter:blur(25px);z-index:6}
+.progress{height:4px;background:#ffffff35;border-radius:10px;margin-bottom:15px;cursor:pointer}
+#fill{height:100%;width:0%;background:var(--accent);border-radius:10px}
+.controls{display:flex;align-items:center;justify-content:center;gap:22px}
+.controls button{border:0;background:transparent;color:white;font-size:19px;cursor:pointer}
+#play{width:45px;height:45px;border-radius:50%;background:var(--accent);color:#07101b}
+.time{color:#aaa;font-size:10px}
 @media(max-width:700px){
-
- header{
-  height:155px;
-  padding-top:12px;
- }
-
- .logo{
-  left:13px;
-  top:18px;
-  font-size:9px;
-  letter-spacing:2px;
- }
-
- #clock{
-  font-size:46px;
-  letter-spacing:5px;
-  margin-top:20px;
- }
-
- .addmusic{
-  right:10px;
-  top:13px;
-  padding:9px 11px;
-  font-size:9px;
- }
-
- .topbuttons{
-  width:92%;
-  margin-top:12px;
-  gap:5px;
- }
-
- .tab{
-  padding:12px 4px;
-  font-size:10px;
-  letter-spacing:1px;
- }
-
- main{
-  display:block;
-  height:calc(100vh - 155px);
-  padding:5px 10px 110px;
- }
-
- .queue{
-  position:fixed;
-  top:175px;
-  left:10px;
-  width:190px;
-  max-height:38vh;
-  z-index:7;
-  padding:12px;
- }
-
- .queue-closed .queue{
-  transform:translateX(-115%);
- }
-
- .center{
-  height:100%;
-  justify-content:center;
- }
-
+ header{height:155px;padding-top:12px}
+ .logo{left:13px;top:18px;font-size:9px;letter-spacing:2px}
+ #clock{font-size:39px;letter-spacing:4px;margin-top:17px;padding:1px 12px 4px;border-radius:14px}
+ .addmusic{right:10px;top:13px;padding:9px 11px;font-size:9px}
+ .topbuttons{width:92%;margin-top:12px;gap:5px}
+ .tab{padding:12px 4px;font-size:10px;letter-spacing:1px}
+ main{display:block;height:calc(100vh - 155px);padding:5px 10px 110px}
+ .queue{position:fixed;top:175px;left:10px;width:190px;max-height:38vh;z-index:7;padding:12px}
+ .queue-closed .queue{transform:translateX(-115%)}
+ .center{height:100%;justify-content:center}
  .now{margin-bottom:18px}
-
  .carousel{gap:6px}
-
- .album{
-  width:55px;
-  height:130px;
- }
-
- .album.active{
-  width:155px;
-  height:220px;
- }
-
- .songname{
-  font-size:21px;
-  margin-top:20px;
- }
-
+ .album{width:55px;height:130px}
+ .album.active{width:155px;height:220px}
+ .songname{font-size:21px;margin-top:20px}
  .artist{font-size:11px}
-
- .lyrics{
-  font-size:14px;
-  margin-top:18px;
- }
-
- .bottom{
-  bottom:10px;
-  width:96%;
-  padding:12px;
- }
-
+ .lyrics{font-size:14px;margin-top:18px}
+ .bottom{bottom:10px;width:96%;padding:12px}
  .controls{gap:13px}
-
  .controls button{font-size:17px}
-
- #play{
-  width:42px;
-  height:42px;
- }
-
- #youtubePanel,#spotifyPanel{
-  width:100%;
- }
-
+ #play{width:42px;height:42px}
+ #youtubePanel,#spotifyPanel{width:100%}
  .searchrow button{padding:10px}
 }
 </style>
 </head>
-
 <body>
-
-<img id="bg" alt="">
-<div class="overlay"></div>
-<div class="glow"></div>
-
+<img id="bg" alt=""><div class="overlay"></div><div class="glow"></div>
 <header>
  <div class="logo">AFTER<span>GLOW</span></div>
-
  <div id="clock">00:00</div>
-
- <button class="addmusic"
- onclick="document.getElementById('files').click()">
- + ADD MUSIC
- </button>
-
+ <button class="addmusic" onclick="document.getElementById('files').click()">+ ADD MUSIC</button>
  <div class="topbuttons">
   <button class="tab active" id="myTab" onclick="showTab('my')">MY MUSIC</button>
   <button class="tab" id="spotifyTab" onclick="showTab('spotify')">SPOTIFY</button>
   <button class="tab" id="youtubeTab" onclick="showTab('youtube')">YOUTUBE</button>
  </div>
 </header>
-
 <main id="layout">
-
  <aside class="queue">
   <div class="queuehead">
    <div class="heading">CONTINUE PLAYING</div>
    <button class="collapse" onclick="toggleQueue()">‹</button>
   </div>
-
   <div id="queueList">
    <div class="track active">
     <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100">
@@ -565,20 +113,15 @@ main.queue-closed{
    </div>
   </div>
  </aside>
-
  <button class="openqueue" onclick="toggleQueue()">›</button>
-
  <section class="center">
-
   <div id="myPanel">
    <div class="now">NOW PLAYING</div>
-
    <div class="carousel">
     <img class="album" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500">
     <img class="album active" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500">
     <img class="album" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500">
    </div>
-
    <div class="songname" id="song">Nothing playing</div>
    <div class="artist" id="artist">Choose your music source</div>
    <div class="lyrics" id="lyrics">♫ Your lyrics will appear here ♫</div>
@@ -588,9 +131,14 @@ main.queue-closed{
    <div class="now">SPOTIFY PLAYER</div>
    <div class="spotifybox">
     <h2>Connect Spotify</h2>
-    <p>Connect your Spotify account to play your music here.</p>
+    <p>Connect your Spotify account to control playback here.</p>
     <button onclick="connectSpotify()">CONNECT SPOTIFY</button>
-    <p id="spotifyStatus">Spotify connection is not configured yet.</p>
+    <p id="spotifyStatus" class="status">Spotify connection is not configured yet.</p>
+    <div id="spotifyControls" style="display:none">
+     <button onclick="spotifyCommand('previous')">PREVIOUS</button>
+     <button onclick="spotifyCommand('toggle')">PLAY / PAUSE</button>
+     <button onclick="spotifyCommand('next')">NEXT</button>
+    </div>
    </div>
   </div>
 
@@ -600,11 +148,10 @@ main.queue-closed{
     <input id="youtubeSearch" placeholder="Search for a song or music video">
     <button onclick="searchYouTube()">SEARCH</button>
    </div>
-   <iframe id="youtubeFrame"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen></iframe>
+   <p id="youtubeStatus" class="status">Enter a song or artist to search YouTube.</p>
+   <div id="youtubeResults"></div>
+   <iframe id="youtubeFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   </div>
-
  </section>
 </main>
 
@@ -612,7 +159,6 @@ main.queue-closed{
  <div class="progress" id="progress" onclick="seek(event)">
   <div id="fill"></div>
  </div>
-
  <div class="controls">
   <span class="time" id="current">0:00</span>
   <button onclick="previous()">◀◀</button>
@@ -627,147 +173,440 @@ main.queue-closed{
 <audio id="audio"></audio>
 
 <script>
-const audio=document.getElementById('audio');
-let songs=[];
-let index=0;
-let repeat=false;
-let queueClosed=false;
+/* Replace this with a NEW restricted YouTube API key. */
+const YOUTUBE_API_KEY = "PASTE_YOUR_YOUTUBE_API_KEY_HERE";
+
+/* Spotify: enter your Spotify app Client ID and exact GitHub Pages redirect URI. */
+const SPOTIFY_CLIENT_ID = "PASTE_YOUR_SPOTIFY_CLIENT_ID_HERE";
+const SPOTIFY_REDIRECT_URI = "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/";
+const SPOTIFY_SCOPES = [
+ "streaming",
+ "user-read-email",
+ "user-read-private",
+ "user-modify-playback-state",
+ "user-read-playback-state"
+];
+
+const audio = document.getElementById('audio');
+let songs = [];
+let index = 0;
+let repeat = false;
+let queueClosed = false;
+let currentTab = 'my';
+let youtubeVideoId = null;
+let spotifyToken = null;
+let spotifyPlayer = null;
+let spotifyDeviceId = null;
 
 function updateClock(){
- const d=new Date();
- document.getElementById('clock').textContent=
- d.toLocaleTimeString([],{
-  hour:'2-digit',
-  minute:'2-digit',
-  hour12:false
- });
+ const d = new Date();
+ document.getElementById('clock').textContent =
+  d.toLocaleTimeString([], {
+   hour:'2-digit',
+   minute:'2-digit',
+   hour12:false
+  });
 }
 updateClock();
 setInterval(updateClock,1000);
 
+function stopLocal(){
+ audio.pause();
+ document.getElementById('play').textContent = '▶';
+}
+
+function stopYouTube(){
+ document.getElementById('youtubeFrame').src = '';
+ youtubeVideoId = null;
+}
+
 function toggleQueue(){
- queueClosed=!queueClosed;
- document.getElementById('layout')
- .classList.toggle('queue-closed',queueClosed);
+ queueClosed = !queueClosed;
+ document.getElementById('layout').classList.toggle('queue-closed',queueClosed);
 }
 
 function showTab(tab){
+ if(tab !== 'my') stopLocal();
+ if(tab !== 'youtube') stopYouTube();
+
+ currentTab = tab;
+
  ['my','spotify','youtube'].forEach(t=>{
-  document.getElementById(t+'Panel').style.display=
-   t===tab?'block':'none';
-
-  document.getElementById(t+'Tab').classList.toggle(
-   'active',t===tab
-  );
+  document.getElementById(t+'Panel').style.display =
+   t === tab ? 'block' : 'none';
+  document.getElementById(t+'Tab').classList.toggle('active',t === tab);
  });
-
- if(tab==='my'){
-  document.getElementById('myPanel').style.display='block';
- }
 }
 
-document.getElementById('files').onchange=e=>{
- [...e.target.files].forEach(file=>{
+document.getElementById('files').onchange = e=>{
+ const added = [...e.target.files];
+
+ added.forEach(file=>{
   songs.push({
    name:file.name.replace(/\.[^.]+$/,''),
    url:URL.createObjectURL(file)
   });
  });
+
  renderQueue();
- if(songs.length===e.target.files.length)loadSong(0);
+
+ if(added.length && songs.length === added.length){
+  loadSong(0);
+ }
+
+ e.target.value = '';
 };
 
 function loadSong(i){
- if(!songs.length)return;
- index=(i+songs.length)%songs.length;
- audio.src=songs[index].url;
- document.getElementById('song').textContent=songs[index].name;
- document.getElementById('artist').textContent='LOCAL MUSIC';
- document.getElementById('play').textContent='Ⅱ';
- audio.play();
+ if(!songs.length) return;
+
+ showTab('my');
+ index = (i + songs.length) % songs.length;
+ audio.src = songs[index].url;
+
+ document.getElementById('song').textContent = songs[index].name;
+ document.getElementById('artist').textContent = 'LOCAL MUSIC';
+ document.getElementById('play').textContent = 'Ⅱ';
+
+ audio.play().catch(()=>{
+  document.getElementById('play').textContent = '▶';
+ });
+
  renderQueue();
 }
 
 function renderQueue(){
- document.getElementById('queueList').innerHTML=
- songs.map((s,i)=>`
- <div class="track ${i===index?'active':''}" onclick="loadSong(${i})">
- <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100">
- <div>${escapeHTML(s.name)}
- <small>${i===index?'NOW PLAYING':'UP NEXT'}</small></div>
- </div>`).join('');
+ document.getElementById('queueList').innerHTML = songs.map((s,i)=>`
+  <div class="track ${i === index ? 'active' : ''}" onclick="loadSong(${i})">
+   <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100">
+   <div>${escapeHTML(s.name)}
+    <small>${i === index ? 'NOW PLAYING' : 'UP NEXT'}</small>
+   </div>
+  </div>
+ `).join('');
 }
 
 function escapeHTML(s){
  return s.replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
  }[c]));
 }
 
 function togglePlay(){
- if(!audio.src)return;
+ if(!audio.src) return;
+
  if(audio.paused){
   audio.play();
-  document.getElementById('play').textContent='Ⅱ';
+  document.getElementById('play').textContent = 'Ⅱ';
  }else{
   audio.pause();
-  document.getElementById('play').textContent='▶';
+  document.getElementById('play').textContent = '▶';
  }
 }
 
 function next(){
- if(songs.length)loadSong(index+1);
+ if(songs.length) loadSong(index+1);
 }
 
 function previous(){
- if(audio.currentTime>3){
-  audio.currentTime=0;
+ if(audio.currentTime > 3){
+  audio.currentTime = 0;
  }else if(songs.length){
   loadSong(index-1);
  }
 }
 
 function toggleRepeat(){
- repeat=!repeat;
- audio.loop=repeat;
+ repeat = !repeat;
+ audio.loop = repeat;
 }
 
-audio.onended=()=>{if(!repeat)next()};
+audio.onended = ()=>{
+ if(!repeat) next();
+};
 
-audio.ontimeupdate=()=>{
- if(!audio.duration)return;
- document.getElementById('fill').style.width=
- (audio.currentTime/audio.duration*100)+'%';
- document.getElementById('current').textContent=fmt(audio.currentTime);
- document.getElementById('duration').textContent=fmt(audio.duration);
+audio.onpause = ()=>{
+ document.getElementById('play').textContent = '▶';
+};
+
+audio.onplay = ()=>{
+ document.getElementById('play').textContent = 'Ⅱ';
+};
+
+audio.ontimeupdate = ()=>{
+ if(!audio.duration) return;
+
+ document.getElementById('fill').style.width =
+  (audio.currentTime / audio.duration * 100) + '%';
+
+ document.getElementById('current').textContent = fmt(audio.currentTime);
+ document.getElementById('duration').textContent = fmt(audio.duration);
 };
 
 function fmt(s){
- return Math.floor(s/60)+':'+
- String(Math.floor(s%60)).padStart(2,'0');
+ return Math.floor(s/60) + ':' +
+  String(Math.floor(s%60)).padStart(2,'0');
 }
 
 function seek(e){
- if(!audio.duration)return;
- const r=e.currentTarget.getBoundingClientRect();
- audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;
+ if(!audio.duration) return;
+
+ const r = e.currentTarget.getBoundingClientRect();
+ audio.currentTime = ((e.clientX-r.left)/r.width) * audio.duration;
 }
 
-function searchYouTube(){
- const q=document.getElementById('youtubeSearch').value.trim();
- if(!q)return;
- window.open(
-  'https://www.youtube.com/results?search_query='+
-  encodeURIComponent(q+' official music video'),
-  '_blank'
- );
+/* YOUTUBE SEARCH AND IN-PAGE VIDEO PLAYER */
+async function searchYouTube(){
+ const q = document.getElementById('youtubeSearch').value.trim();
+ const status = document.getElementById('youtubeStatus');
+ const results = document.getElementById('youtubeResults');
+
+ if(!q) return;
+
+ if(!YOUTUBE_API_KEY || YOUTUBE_API_KEY.includes('PASTE_')){
+  status.textContent = 'Add your YouTube API key in the YOUTUBE_API_KEY setting.';
+  return;
+ }
+
+ status.textContent = 'Searching YouTube…';
+ results.innerHTML = '';
+
+ try{
+  const url = new URL('https://www.googleapis.com/youtube/v3/search');
+
+  url.search = new URLSearchParams({
+   part:'snippet',
+   type:'video',
+   maxResults:'12',
+   q:q,
+   key:YOUTUBE_API_KEY
+  }).toString();
+
+  const response = await fetch(url);
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error?.message || 'YouTube search failed.');
+  }
+
+  if(!data.items?.length){
+   status.textContent = 'No videos found. Try another search.';
+   return;
+  }
+
+  status.textContent = 'Choose a video to play inside AFTERGLOW.';
+
+  results.innerHTML = data.items.map(v=>{
+   const id = v.id.videoId;
+   const sn = v.snippet;
+
+   return `
+    <button class="videoresult"
+     onclick="playYouTube('${id}',${JSON.stringify(sn.title).replace(/</g,'\\u003c')},${JSON.stringify(sn.channelTitle).replace(/</g,'\\u003c')})">
+     <img src="${sn.thumbnails.medium.url}" alt="">
+     <strong>${escapeHTML(sn.title)}</strong>
+     <small>${escapeHTML(sn.channelTitle)}</small>
+    </button>
+   `;
+  }).join('');
+
+ }catch(err){
+  status.textContent =
+   'YouTube error: ' + err.message +
+   '. Check your API key restrictions and make sure YouTube Data API v3 is enabled.';
+ }
 }
 
-function connectSpotify(){
- document.getElementById('spotifyStatus').textContent=
- 'Add your Spotify Client ID and redirect URI in the connection code to enable your account.';
+function playYouTube(id,title,channel){
+ stopLocal();
+ showTab('youtube');
+
+ youtubeVideoId = id;
+
+ document.getElementById('youtubeFrame').src =
+  'https://www.youtube-nocookie.com/embed/' +
+  encodeURIComponent(id) + '?autoplay=1&rel=0';
+
+ document.getElementById('song').textContent = title;
+ document.getElementById('artist').textContent = channel;
+ document.getElementById('youtubeStatus').textContent =
+  'Playing selected YouTube video in AFTERGLOW.';
 }
+
+document.getElementById('youtubeSearch').addEventListener('keydown',e=>{
+ if(e.key === 'Enter') searchYouTube();
+});
+
+/* SPOTIFY PKCE LOGIN */
+function base64url(bytes){
+ return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+  .replace(/\+/g,'-')
+  .replace(/\//g,'_')
+  .replace(/=+$/,'');
+}
+
+async function connectSpotify(){
+ const status = document.getElementById('spotifyStatus');
+
+ if(SPOTIFY_CLIENT_ID.includes('PASTE_') ||
+    SPOTIFY_REDIRECT_URI.includes('YOUR-USERNAME')){
+  status.textContent =
+   'Add your Spotify Client ID and exact registered redirect URI in the settings at the top of this script.';
+  return;
+ }
+
+ try{
+  const verifier = Array.from(
+   crypto.getRandomValues(new Uint8Array(64)),
+   b=>('0'+b.toString(16)).slice(-2)
+  ).join('');
+
+  const digest = await crypto.subtle.digest(
+   'SHA-256',
+   new TextEncoder().encode(verifier)
+  );
+
+  sessionStorage.setItem('spotify_verifier',verifier);
+
+  const params = new URLSearchParams({
+   client_id:SPOTIFY_CLIENT_ID,
+   response_type:'code',
+   redirect_uri:SPOTIFY_REDIRECT_URI,
+   scope:SPOTIFY_SCOPES.join(' '),
+   code_challenge_method:'S256',
+   code_challenge:base64url(digest)
+  });
+
+  location.href =
+   'https://accounts.spotify.com/authorize?' + params.toString();
+
+ }catch(e){
+  status.textContent = 'Spotify sign-in could not start: ' + e.message;
+ }
+}
+
+async function handleSpotifyCallback(){
+ const params = new URLSearchParams(location.search);
+ const code = params.get('code');
+
+ if(!code) return;
+
+ const status = document.getElementById('spotifyStatus');
+ const verifier = sessionStorage.getItem('spotify_verifier');
+
+ if(!verifier) return;
+
+ history.replaceState({},document.title,location.pathname);
+
+ try{
+  const body = new URLSearchParams({
+   client_id:SPOTIFY_CLIENT_ID,
+   grant_type:'authorization_code',
+   code:code,
+   redirect_uri:SPOTIFY_REDIRECT_URI,
+   code_verifier:verifier
+  });
+
+  const res = await fetch('https://accounts.spotify.com/api/token',{
+   method:'POST',
+   headers:{
+    'Content-Type':'application/x-www-form-urlencoded'
+   },
+   body:body
+  });
+
+  const data = await res.json();
+
+  if(!res.ok){
+   throw new Error(data.error_description || data.error);
+  }
+
+  spotifyToken = data.access_token;
+  sessionStorage.setItem('spotify_access_token',spotifyToken);
+
+  status.textContent =
+   'Spotify connected. Loading the player…';
+
+  document.getElementById('spotifyControls').style.display = 'block';
+  loadSpotifySDK();
+
+ }catch(e){
+  status.textContent = 'Spotify connection error: ' + e.message;
+ }
+}
+
+function loadSpotifySDK(){
+ if(document.getElementById('spotify-sdk')) return;
+
+ const s = document.createElement('script');
+ s.id = 'spotify-sdk';
+ s.src = 'https://sdk.scdn.co/spotify-player.js';
+ document.body.appendChild(s);
+}
+
+window.onSpotifyWebPlaybackSDKReady = ()=>{
+ if(!spotifyToken) return;
+
+ spotifyPlayer = new Spotify.Player({
+  name:'AFTERGLOW',
+  getOAuthToken:cb=>cb(spotifyToken),
+  volume:0.7
+ });
+
+ spotifyPlayer.addListener('ready',({device_id})=>{
+  spotifyDeviceId = device_id;
+
+  document.getElementById('spotifyStatus').textContent =
+   'Spotify connected. AFTERGLOW player is ready. Start playback from Spotify or your available device.';
+ });
+
+ spotifyPlayer.addListener('initialization_error',e=>{
+  document.getElementById('spotifyStatus').textContent = e.message;
+ });
+
+ spotifyPlayer.addListener('authentication_error',e=>{
+  document.getElementById('spotifyStatus').textContent =
+   'Spotify session expired. Reconnect Spotify.';
+ });
+
+ spotifyPlayer.connect();
+};
+
+async function spotifyCommand(action){
+ if(!spotifyPlayer) return;
+
+ try{
+  if(action === 'toggle'){
+   await spotifyPlayer.togglePlay();
+  }else if(action === 'next'){
+   await spotifyPlayer.nextTrack();
+  }else{
+   await spotifyPlayer.previousTrack();
+  }
+ }catch(e){
+  document.getElementById('spotifyStatus').textContent =
+   'Spotify control error: ' + e.message;
+ }
+}
+
+/* RESTORE SPOTIFY SESSION */
+(async()=>{
+ spotifyToken = sessionStorage.getItem('spotify_access_token');
+
+ if(spotifyToken){
+  document.getElementById('spotifyStatus').textContent =
+   'Spotify session found. Loading player…';
+
+  document.getElementById('spotifyControls').style.display = 'block';
+  loadSpotifySDK();
+ }
+
+ await handleSpotifyCallback();
+})();
 </script>
-
 </body>
 </html>
