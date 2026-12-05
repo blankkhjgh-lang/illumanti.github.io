@@ -89,7 +89,6 @@ main.queue-closed{grid-template-columns:0 1fr}
  .searchrow button{padding:10px}
 }
 </style>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 <img id="bg" alt=""><div class="overlay"></div><div class="glow"></div>
@@ -109,7 +108,7 @@ main.queue-closed{grid-template-columns:0 1fr}
  <button class="openqueue" onclick="toggleQueue()">›</button>
  <section class="center">
   <div id="myPanel"><div class="now">NOW PLAYING</div>
-   <div class="carousel"><img class="album" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500"><img class="album active" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"><img class="album" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"></div>
+   <div class="carousel"><img class="album" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500"><img class="album active" src="https://images.unsplash.com/photo-1500530850857-b586d89ba3ee?w=500"><img class="album" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"></div>
    <div class="songname" id="song">Nothing playing</div><div class="artist" id="artist">Choose your music source</div><div class="lyrics" id="lyrics">♫ Your lyrics will appear here ♫</div>
   </div>
   <div id="spotifyPanel"><div class="now">SPOTIFY PLAYER</div><div class="spotifybox"><h2>Connect Spotify</h2><p>Connect your Spotify account to search and play music here. Premium is required for in-browser playback.</p><button onclick="connectSpotify()">CONNECT SPOTIFY</button><p id="spotifyStatus" class="status">Spotify connection is not configured yet.</p><div class="searchrow"><input id="spotifySearch" placeholder="Search Spotify songs or artists"><button onclick="searchSpotify()">SEARCH</button></div><div id="spotifyResults"></div><div id="spotifyControls" style="display:none"><button onclick="spotifyCommand('previous')">PREVIOUS</button> <button onclick="spotifyCommand('toggle')">PLAY / PAUSE</button> <button onclick="spotifyCommand('next')">NEXT</button></div></div></div>
@@ -117,7 +116,6 @@ main.queue-closed{grid-template-columns:0 1fr}
    <div class="searchrow"><input id="youtubeSearch" placeholder="Search for a song or music video"><button onclick="searchYouTube()">SEARCH</button></div>
    <div class="searchrow"><input id="youtubeKey" type="password" placeholder="Paste YouTube API key here"><button onclick="saveYouTubeKey()">SAVE KEY</button></div>
    <p id="youtubeStatus" class="status">Enter your YouTube API key, then search for a song or artist.</p><div id="youtubeResults"></div>
-   <div class="spotifybox" style="margin-top:14px"><h3>UPLOAD A VIDEO</h3><p class="status">Video uploads require a Google OAuth Client ID, separate from the YouTube API key.</p><div class="searchrow"><input id="googleClientId" placeholder="Google OAuth Client ID"></div><div class="searchrow"><input id="uploadTitle" placeholder="Video title"></div><div class="searchrow"><input id="uploadDescription" placeholder="Video description"></div><div class="searchrow"><input id="uploadFile" type="file" accept="video/*"></div><button class="actionbtn" onclick="connectGoogle()">CONNECT GOOGLE</button><button class="actionbtn" onclick="uploadVideo()">UPLOAD VIDEO</button><p id="uploadStatus" class="status"></p></div>
    <iframe id="youtubeFrame" title="YouTube player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   </div>
  </section>
@@ -132,11 +130,11 @@ const SPOTIFY_CLIENT_ID = "292aae814a6c4dfc898b4e77d545cbc8";
 const SPOTIFY_REDIRECT_URI = "https://blankkhjgh-lang.github.io/illumanti.github.io/";
 const SPOTIFY_SCOPES = ["streaming","user-read-email","user-read-private","user-modify-playback-state","user-read-playback-state"];
 let YOUTUBE_API_KEY = sessionStorage.getItem('afterglow_youtube_key') || '';
-let googleAccessToken = null, googleTokenClient = null;
 const audio=document.getElementById('audio');
 let songs=[],index=0,repeat=false,queueClosed=false,currentTab='my',youtubeVideoId=null;
 let spotifyToken=null,spotifyPlayer=null,spotifyDeviceId=null;
-let youtubePlayer=null,youtubeReady=false,spotifySearchResults=[];
+let youtubePlayer=null,youtubeReady=false,pendingYouTubeId=null;
+let spotifySearchResults=[];
 
 function updateClock(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})}
 updateClock();setInterval(updateClock,1000);
@@ -177,7 +175,7 @@ function loadSong(i){
 }
 
 function renderQueue(){
- document.getElementById('queueList').innerHTML=songs.map((s,i)=>`<div class="track ${i===index?'active':''}" onclick="loadSong(${i})"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100"><div>${escapeHTML(s.name)}<small>${i===index?'NOW PLAYING':'UP NEXT'}</small></div></div>`).join('');
+ document.getElementById('queueList').innerHTML=songs.map((s,i)=>`<div class="track ${i===index?'active':''}" onclick="loadSong(${i})"><img src="https://images.unsplash.com/photo-1500530850857-b586d89ba3ee?w=100"><div>${escapeHTML(s.name)}<small>${i===index?'NOW PLAYING':'UP NEXT'}</small></div></div>`).join('');
 }
 
 function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -210,8 +208,8 @@ function previous(){
 function toggleRepeat(){repeat=!repeat;audio.loop=repeat;document.getElementById('play').title=repeat?'Repeat on':'Repeat off'}
 
 audio.onended=()=>{if(!repeat)next()};
-audio.onpause=()=>{document.getElementById('play').textContent='▶'};
-audio.onplay=()=>{document.getElementById('play').textContent='Ⅱ'};
+audio.onpause=()=>{if(currentTab==='my')document.getElementById('play').textContent='▶'};
+audio.onplay=()=>{if(currentTab==='my')document.getElementById('play').textContent='Ⅱ'};
 audio.ontimeupdate=()=>{
  if(!audio.duration)return;
  document.getElementById('fill').style.width=(audio.currentTime/audio.duration*100)+'%';
@@ -277,11 +275,16 @@ function playYouTube(id,title,channel){
  stopLocal();
  showTab('youtube');
  youtubeVideoId=id;
- if(youtubePlayer&&youtubeReady)youtubePlayer.loadVideoById(id);
- else document.getElementById('youtubeFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&enablejsapi=1';
+ pendingYouTubeId=id;
+ if(youtubePlayer&&youtubeReady){
+  youtubePlayer.loadVideoById(id);
+ }else{
+  document.getElementById('youtubeFrame').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&enablejsapi=1';
+ }
  document.getElementById('song').textContent=title;
  document.getElementById('artist').textContent=channel;
  document.getElementById('youtubeStatus').textContent='Playing selected YouTube video in AFTERGLOW.';
+ document.getElementById('play').textContent='Ⅱ';
  setArtworkColor('https://i.ytimg.com/vi/'+id+'/hqdefault.jpg');
  loadLyrics(title,channel);
 }
@@ -293,9 +296,14 @@ function base64url(bytes){return btoa(String.fromCharCode(...new Uint8Array(byte
 async function connectSpotify(){
  const status=document.getElementById('spotifyStatus');
  try{
+  if(!window.isSecureContext||!crypto.subtle){
+   throw new Error('Spotify login needs the secure HTTPS website address.');
+  }
+
   const verifier=Array.from(crypto.getRandomValues(new Uint8Array(64)),b=>('0'+b.toString(16)).slice(-2)).join('');
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
   sessionStorage.setItem('spotify_verifier',verifier);
+
   const params=new URLSearchParams({
    client_id:SPOTIFY_CLIENT_ID,
    response_type:'code',
@@ -304,18 +312,41 @@ async function connectSpotify(){
    code_challenge_method:'S256',
    code_challenge:base64url(digest)
   });
-  location.href='https://accounts.spotify.com/authorize?'+params.toString();
- }catch(e){status.textContent='Spotify sign-in could not start: '+e.message}
+
+  window.location.assign('https://accounts.spotify.com/authorize?'+params.toString());
+ }catch(e){
+  status.textContent='Spotify sign-in could not start: '+e.message;
+ }
 }
 
+/* FIXED SPOTIFY CALLBACK */
 async function handleSpotifyCallback(){
  const params=new URLSearchParams(location.search);
  const code=params.get('code');
+ const error=params.get('error');
+
+ if(error){
+  showTab('spotify');
+  document.getElementById('spotifyStatus').textContent='Spotify sign-in was not completed: '+error;
+  history.replaceState({},document.title,location.pathname);
+  return;
+ }
+
  if(!code)return;
+
+ showTab('spotify');
+
  const status=document.getElementById('spotifyStatus');
  const verifier=sessionStorage.getItem('spotify_verifier');
- if(!verifier)return;
+
+ if(!verifier){
+  status.textContent='Spotify login expired. Please connect again.';
+  history.replaceState({},document.title,location.pathname);
+  return;
+ }
+
  history.replaceState({},document.title,location.pathname);
+
  try{
   const body=new URLSearchParams({
    client_id:SPOTIFY_CLIENT_ID,
@@ -324,20 +355,31 @@ async function handleSpotifyCallback(){
    redirect_uri:SPOTIFY_REDIRECT_URI,
    code_verifier:verifier
   });
+
   const res=await fetch('https://accounts.spotify.com/api/token',{
    method:'POST',
    headers:{'Content-Type':'application/x-www-form-urlencoded'},
    body
   });
+
   const data=await res.json();
+
   if(!res.ok)throw new Error(data.error_description||data.error);
+
   spotifyToken=data.access_token;
   sessionStorage.setItem('spotify_access_token',spotifyToken);
-  if(data.refresh_token)sessionStorage.setItem('spotify_refresh_token',data.refresh_token);
+
+  if(data.refresh_token){
+   sessionStorage.setItem('spotify_refresh_token',data.refresh_token);
+  }
+
   status.textContent='Spotify connected. Loading player…';
   document.getElementById('spotifyControls').style.display='block';
   loadSpotifySDK();
- }catch(e){status.textContent='Spotify connection error: '+e.message}
+
+ }catch(e){
+  status.textContent='Spotify connection error: '+e.message;
+ }
 }
 
 function loadSpotifySDK(){
@@ -360,10 +402,12 @@ window.onSpotifyWebPlaybackSDKReady=()=>{
   },
   volume:0.7
  });
+
  spotifyPlayer.addListener('ready',({device_id})=>{
   spotifyDeviceId=device_id;
   document.getElementById('spotifyStatus').textContent='Spotify connected. AFTERGLOW player is ready.';
  });
+
  spotifyPlayer.addListener('player_state_changed',state=>{
   if(!state)return;
   const t=state.track_window.current_track;
@@ -374,8 +418,19 @@ window.onSpotifyWebPlaybackSDKReady=()=>{
   document.getElementById('play').textContent=state.paused?'▶':'Ⅱ';
   loadLyrics(t.name,t.artists[0]?.name||'');
  });
- spotifyPlayer.addListener('initialization_error',e=>document.getElementById('spotifyStatus').textContent=e.message);
- spotifyPlayer.addListener('authentication_error',e=>document.getElementById('spotifyStatus').textContent='Spotify session expired. Reconnect Spotify.');
+
+ spotifyPlayer.addListener('initialization_error',e=>{
+  document.getElementById('spotifyStatus').textContent='Spotify player error: '+e.message;
+ });
+
+ spotifyPlayer.addListener('authentication_error',e=>{
+  document.getElementById('spotifyStatus').textContent='Spotify session expired. Reconnect Spotify.';
+ });
+
+ spotifyPlayer.addListener('account_error',e=>{
+  document.getElementById('spotifyStatus').textContent='Spotify Premium is required for in-browser playback.';
+ });
+
  spotifyPlayer.connect();
 };
 
@@ -385,7 +440,9 @@ async function spotifyCommand(action){
   if(action==='toggle')await spotifyPlayer.togglePlay();
   else if(action==='next')await spotifyPlayer.nextTrack();
   else await spotifyPlayer.previousTrack();
- }catch(e){document.getElementById('spotifyStatus').textContent='Spotify control error: '+e.message}
+ }catch(e){
+  document.getElementById('spotifyStatus').textContent='Spotify control error: '+e.message;
+ }
 }
 
 async function refreshSpotifyToken(){
@@ -433,7 +490,7 @@ async function searchSpotify(){
    b.style.width='100%';
    b.style.margin='7px 0';
    const im=document.createElement('img');
-   im.src=t.album.images.at(-1)?.url||'';
+   im.src=t.album.images.length?t.album.images[t.album.images.length-1].url:'';
    im.style.width='55px';
    im.style.height='55px';
    im.style.objectFit='cover';
@@ -445,30 +502,39 @@ async function searchSpotify(){
    b.onclick=()=>playSpotifyTrack(i);
    out.append(b);
   });
- }catch(e){out.textContent=e.message}
+ }catch(e){
+  out.textContent=e.message;
+ }
 }
 document.getElementById('spotifySearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchSpotify()});
 
 async function playSpotifyTrack(i){
  const t=spotifySearchResults[i];
  if(!t)return;
- if(!spotifyDeviceId){document.getElementById('spotifyStatus').textContent='Wait for the Spotify player to become ready.';return}
+ if(!spotifyDeviceId){
+  document.getElementById('spotifyStatus').textContent='Wait for the Spotify player to become ready.';
+  return;
+ }
  try{
   await spotifyRequest('https://api.spotify.com/v1/me/player',{
    method:'PUT',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({device_ids:[spotifyDeviceId],play:true})
   });
-  await spotifyRequest('https://api.spotify.com/v1/me/player/play?device_id='+spotifyDeviceId,{
+
+  await spotifyRequest('https://api.spotify.com/v1/me/player/play?device_id='+encodeURIComponent(spotifyDeviceId),{
    method:'PUT',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({uris:[t.uri]})
   });
+
   document.getElementById('song').textContent=t.name;
   document.getElementById('artist').textContent=t.artists.map(a=>a.name).join(', ');
   setArtworkColor(t.album.images[0]?.url);
   loadLyrics(t.name,t.artists[0]?.name||'');
- }catch(e){document.getElementById('spotifyStatus').textContent=e.message}
+ }catch(e){
+  document.getElementById('spotifyStatus').textContent=e.message;
+ }
 }
 
 /* LYRICS AND ARTWORK GLOW */
@@ -482,7 +548,9 @@ async function loadLyrics(title,artist){
   if(!r.ok)throw new Error();
   const d=await r.json();
   el.textContent=d.syncedLyrics||d.plainLyrics||'♫ Lyrics not available ♫';
- }catch(e){el.textContent='♫ Lyrics not available ♫'}
+ }catch(e){
+  el.textContent='♫ Lyrics not available ♫';
+ }
 }
 
 function setArtworkColor(url){
@@ -512,7 +580,13 @@ function setArtworkColor(url){
 window.onYouTubeIframeAPIReady=()=>{
  youtubePlayer=new YT.Player('youtubeFrame',{
   events:{
-   onReady:()=>{youtubeReady=true},
+   onReady:()=>{
+    youtubeReady=true;
+    if(pendingYouTubeId){
+     youtubePlayer.loadVideoById(pendingYouTubeId);
+     pendingYouTubeId=null;
+    }
+   },
    onStateChange:e=>{
     if(e.data===YT.PlayerState.PLAYING){
      currentTab='youtube';
@@ -524,72 +598,27 @@ window.onYouTubeIframeAPIReady=()=>{
   }
  });
 };
+
 const ytScript=document.createElement('script');
 ytScript.src='https://www.youtube.com/iframe_api';
 document.head.appendChild(ytScript);
 
-/* GOOGLE VIDEO UPLOAD */
-function connectGoogle(){
- const id=document.getElementById('googleClientId').value.trim();
- if(!id){document.getElementById('uploadStatus').textContent='Enter your Google OAuth Client ID.';return}
- if(!window.google?.accounts?.oauth2){
-  document.getElementById('uploadStatus').textContent='Google sign-in is still loading. Try again.';
-  return;
- }
- googleTokenClient=google.accounts.oauth2.initTokenClient({
-  client_id:id,
-  scope:'https://www.googleapis.com/auth/youtube.upload',
-  callback:r=>{
-   if(r.error){document.getElementById('uploadStatus').textContent=r.error;return}
-   googleAccessToken=r.access_token;
-   document.getElementById('uploadStatus').textContent='Google connected. Ready to upload.';
-  }
- });
- googleTokenClient.requestAccessToken();
-}
-
-async function uploadVideo(){
- const file=document.getElementById('uploadFile').files[0];
- const status=document.getElementById('uploadStatus');
- if(!googleAccessToken){status.textContent='Connect Google first.';return}
- if(!file){status.textContent='Choose a video file.';return}
- status.textContent='Starting upload…';
- try{
-  const start=await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{
-   method:'POST',
-   headers:{
-    Authorization:'Bearer '+googleAccessToken,
-    'Content-Type':'application/json; charset=UTF-8',
-    'X-Upload-Content-Length':file.size,
-    'X-Upload-Content-Type':file.type
-   },
-   body:JSON.stringify({
-    snippet:{
-     title:document.getElementById('uploadTitle').value.trim()||file.name,
-     description:document.getElementById('uploadDescription').value.trim()
-    },
-    status:{privacyStatus:'private'}
-   })
-  });
-  if(!start.ok)throw new Error(await start.text());
-  const url=start.headers.get('Location');
-  if(!url)throw new Error('Google did not return an upload URL.');
-  status.textContent='Uploading video…';
-  const done=await fetch(url,{method:'PUT',headers:{'Content-Type':file.type},body:file});
-  if(!done.ok)throw new Error(await done.text());
-  const data=await done.json();
-  status.textContent='Upload complete. Video ID: '+data.id;
- }catch(e){status.textContent='Upload failed: '+e.message}
-}
-
 /* RESTORE SPOTIFY SESSION */
 (async()=>{
  spotifyToken=sessionStorage.getItem('spotify_access_token');
+
+ const params=new URLSearchParams(location.search);
+
+ if(spotifyToken||params.has('code')||params.has('error')){
+  showTab('spotify');
+ }
+
  if(spotifyToken){
   document.getElementById('spotifyStatus').textContent='Spotify session found. Loading player…';
   document.getElementById('spotifyControls').style.display='block';
   loadSpotifySDK();
  }
+
  await handleSpotifyCallback();
 })();
 </script>
