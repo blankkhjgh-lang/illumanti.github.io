@@ -3,114 +3,561 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFTERGLOW MUSIC</title>
+<title>AFTERGLOW</title>
+
 <style>
 *{box-sizing:border-box}
-:root{--accent:#67baff;--accent2:#f29bb5}
-body{margin:0;background:#08080d;color:white;font-family:Arial,sans-serif;overflow:hidden}
-#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-5;filter:blur(2px) brightness(.5)}
-#ytFrame{position:fixed;inset:0;width:100%;height:100%;z-index:-4;border:0;display:none;pointer-events:none;transform:scale(1.15)}
-.overlay{position:fixed;inset:0;z-index:-3;background:linear-gradient(90deg,#08080de8,#08080d55,#08080dc9),linear-gradient(0deg,#08080de8,transparent 65%)}
-.glow{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 75px var(--accent);opacity:.7;z-index:5;transition:box-shadow .7s}
-header{height:105px;display:flex;align-items:flex-start;padding-top:8px;justify-content:center;position:relative;z-index:6}
-.logo{position:absolute;left:35px;font-size:13px;letter-spacing:5px;font-weight:bold}
+
+:root{
+ --accent:#65baff;
+ --glow:rgba(70,170,255,.55);
+}
+
+body{
+ margin:0;
+ width:100%;
+ height:100vh;
+ overflow:hidden;
+ background:#070910;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+#bg{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:-3;
+ filter:blur(3px) brightness(.55);
+}
+
+.overlay{
+ position:fixed;
+ inset:0;
+ z-index:-2;
+ background:linear-gradient(90deg,#05070de8,#080b1599,#05070de8);
+}
+
+.glow{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+ box-shadow:inset 0 0 65px var(--glow);
+}
+
+header{
+ position:relative;
+ width:100%;
+ height:145px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+ padding-top:8px;
+}
+
+.logo{
+ position:absolute;
+ left:28px;
+ top:25px;
+ font-size:13px;
+ letter-spacing:5px;
+ font-weight:bold;
+}
+
 .logo span{color:var(--accent)}
-#clock{font-size:65px;font-weight:200;letter-spacing:5px;color:#f4e5e5;text-shadow:0 0 25px var(--accent2);margin-top:0}
-#date{position:absolute;top:15px;font-size:11px;letter-spacing:2px;color:#ffffff99}
-.upload{position:absolute;right:35px;top:35px;border:1px solid #ffffff44;border-radius:30px;padding:10px 17px;font-size:11px;background:#ffffff12;color:white;cursor:pointer}
-main{height:calc(100vh - 105px);display:grid;grid-template-columns:260px 1fr;padding:15px 35px 125px;gap:25px;position:relative;z-index:2}
-.queue{border:1px solid #ffffff22;background:#ffffff0b;backdrop-filter:blur(22px);border-radius:20px;padding:20px;height:fit-content;max-height:72vh;overflow-y:auto}
-.queueTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
-.heading{font-size:12px;letter-spacing:3px;color:#aaa;margin:0}
-.queueToggle{flex:none;border:1px solid #ffffff30;background:#ffffff12;color:#fff;border-radius:20px;padding:6px 9px;font-size:12px;cursor:pointer}
-.queue.collapsed{width:58px;height:48px;min-height:48px;padding:8px;overflow:hidden}
-.queue.collapsed .queueTop{margin:0;justify-content:center}
-.queue.collapsed .heading,.queue.collapsed #queueList{display:none}
-.queue.collapsed .queueToggle{font-size:16px;padding:5px 9px}
-.track{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;cursor:pointer;transition:.2s}
-.track:hover,.track.active{background:#ffffff20}
-.track img{width:43px;height:43px;border-radius:8px;object-fit:cover}
-.track div{font-size:12px;min-width:0;overflow-wrap:anywhere}
-.track small{display:block;color:#aaa;margin-top:5px;font-size:10px}
-.center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;position:relative}
-.modebar{display:flex;gap:7px;margin-bottom:22px;padding:5px;border:1px solid #ffffff25;border-radius:30px;background:#101017aa;backdrop-filter:blur(18px)}
-.modebar button,.smallbtn{border:1px solid transparent;border-radius:22px;padding:9px 17px;background:transparent;color:#ddd;font-size:11px;letter-spacing:1px;cursor:pointer}
-.modebar button.active{background:var(--accent);color:#08080d;font-weight:bold}
-.now{color:#aaa;font-size:11px;letter-spacing:4px;margin-bottom:25px}
-.carousel{display:flex;align-items:center;justify-content:center;gap:15px;width:100%}
-.album{width:150px;height:210px;object-fit:cover;border-radius:13px;opacity:.55;filter:brightness(.65);transition:.4s;cursor:pointer}
-.album.active{width:250px;height:300px;opacity:1;filter:brightness(1);box-shadow:0 15px 60px #000b,0 0 30px var(--accent)}
-.songname{font-size:27px;font-weight:bold;margin-top:28px;text-align:center}
-.artist{font-size:13px;color:#bbb;margin-top:8px}
-.dots{display:flex;gap:12px;margin-top:25px}
-.dot{width:7px;height:7px;border-radius:50%;background:#ffffff44;cursor:pointer}
-.dot.active{background:#fff;box-shadow:0 0 10px #fff}
-.videoPanel{display:none;width:min(560px,90%);margin-top:15px;padding:13px;border-radius:15px;background:#101017bb;border:1px solid #ffffff22;backdrop-filter:blur(18px);text-align:center}
-.videoPanel input,.videoPanel textarea,.config input{width:100%;padding:10px;border-radius:9px;border:1px solid #ffffff30;background:#08080dcc;color:white;margin:5px 0}
-.videoPanel button,.config button{padding:10px 14px;border-radius:20px;border:0;background:var(--accent);color:#08080d;font-weight:bold;cursor:pointer;margin:4px}
-#videoResults{max-height:125px;overflow:auto;text-align:left;font-size:12px}
-.result{padding:8px;border-bottom:1px solid #ffffff20;cursor:pointer}
-.result:hover{background:#ffffff18}
-.lyrics{font-size:12px;color:#fff;text-shadow:0 0 15px var(--accent);margin-top:12px;min-height:18px}
-.bottom{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:min(850px,90%);padding:15px 22px;border-radius:20px;border:1px solid #ffffff25;background:#17171caa;backdrop-filter:blur(25px);z-index:7}
-.progress{height:4px;background:#ffffff33;border-radius:10px;margin-bottom:15px;cursor:pointer}
-#fill{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:10px}
-.controls{display:flex;align-items:center;justify-content:center;gap:25px}
-.controls button{border:0;background:transparent;color:white;font-size:19px;cursor:pointer}
-.controls button:hover{color:var(--accent)}
-#play{background:var(--accent);color:#08080d;width:46px;height:46px;border-radius:50%;font-size:20px;box-shadow:0 0 20px var(--accent)}
-.time{font-size:10px;color:#aaa}
-.config{position:fixed;right:18px;bottom:115px;width:min(310px,90vw);padding:15px;border:1px solid #ffffff25;border-radius:16px;background:#111119ee;backdrop-filter:blur(20px);z-index:9;display:none}
-.config.show{display:block}
-.config label{font-size:11px;color:#bbb;display:block;margin-top:8px}
-.sidebuttons{position:absolute;right:35px;bottom:130px;display:flex;gap:20px;z-index:6}
-.sidebuttons button{font-size:16px;color:#bbb;border:0;background:transparent;cursor:pointer}
+
+#clock{
+ font-size:58px;
+ font-weight:300;
+ letter-spacing:7px;
+ line-height:1.2;
+ text-shadow:0 0 25px var(--glow);
+}
+
+.topbuttons{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ margin-top:10px;
+ width:min(540px,90%);
+ padding:7px;
+ border:1px solid #ffffff35;
+ border-radius:50px;
+ background:#ffffff0c;
+ backdrop-filter:blur(20px);
+}
+
+.tab{
+ flex:1;
+ min-width:0;
+ padding:13px 10px;
+ border:0;
+ border-radius:40px;
+ background:transparent;
+ color:#ccc;
+ font-size:12px;
+ letter-spacing:2px;
+ cursor:pointer;
+}
+
+.tab.active{
+ background:var(--accent);
+ color:#07101b;
+ font-weight:bold;
+ box-shadow:0 0 20px var(--glow);
+}
+
+.addmusic{
+ position:absolute;
+ right:25px;
+ top:25px;
+ border:1px solid #ffffff55;
+ border-radius:30px;
+ background:#ffffff12;
+ color:white;
+ padding:12px 17px;
+ font-size:11px;
+ letter-spacing:1px;
+ cursor:pointer;
+}
+
+main{
+ height:calc(100vh - 145px);
+ display:grid;
+ grid-template-columns:270px 1fr;
+ gap:25px;
+ padding:10px 30px 125px;
+ transition:grid-template-columns .3s;
+}
+
+main.queue-closed{
+ grid-template-columns:0 1fr;
+}
+
+.queue{
+ position:relative;
+ height:fit-content;
+ max-height:65vh;
+ overflow-y:auto;
+ border:1px solid #ffffff28;
+ border-radius:22px;
+ padding:20px;
+ background:#ffffff10;
+ backdrop-filter:blur(25px);
+ transition:opacity .25s,transform .25s;
+}
+
+.queue-closed .queue{
+ opacity:0;
+ transform:translateX(-110%);
+ pointer-events:none;
+}
+
+.queuehead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:18px;
+}
+
+.heading{
+ font-size:12px;
+ letter-spacing:3px;
+ color:#ccc;
+}
+
+.collapse{
+ width:34px;
+ height:34px;
+ flex-shrink:0;
+ border:1px solid #ffffff44;
+ border-radius:50%;
+ background:#ffffff15;
+ color:white;
+ font-size:17px;
+ cursor:pointer;
+}
+
+.openqueue{
+ display:none;
+ position:fixed;
+ left:0;
+ top:48%;
+ z-index:8;
+ padding:18px 10px;
+ border:1px solid #ffffff44;
+ border-radius:0 15px 15px 0;
+ background:#202733dd;
+ color:white;
+ cursor:pointer;
+}
+
+.queue-closed .openqueue{display:block}
+
+.track{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:10px;
+ border-radius:12px;
+ cursor:pointer;
+}
+
+.track:hover,.track.active{
+ background:#ffffff20;
+}
+
+.track img{
+ width:42px;
+ height:42px;
+ border-radius:8px;
+ object-fit:cover;
+}
+
+.track div{
+ min-width:0;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-size:12px;
+}
+
+.track small{
+ display:block;
+ color:#aaa;
+ margin-top:5px;
+ font-size:10px;
+}
+
+.center{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+ text-align:center;
+ position:relative;
+}
+
+.now{
+ color:#aaa;
+ font-size:11px;
+ letter-spacing:5px;
+ margin-bottom:25px;
+}
+
+.carousel{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:14px;
+ width:100%;
+}
+
+.album{
+ width:145px;
+ height:210px;
+ object-fit:cover;
+ border-radius:14px;
+ opacity:.45;
+ filter:brightness(.6);
+}
+
+.album.active{
+ width:250px;
+ height:300px;
+ opacity:1;
+ filter:brightness(1);
+ box-shadow:0 0 35px var(--glow);
+}
+
+.songname{
+ font-size:28px;
+ font-weight:bold;
+ margin-top:25px;
+}
+
+.artist{
+ color:#bbb;
+ font-size:13px;
+ margin-top:8px;
+}
+
+.lyrics{
+ margin-top:25px;
+ min-height:35px;
+ font-size:17px;
+ text-shadow:0 0 15px var(--glow);
+}
+
+#youtubePanel,#spotifyPanel{
+ display:none;
+ width:min(850px,95%);
+}
+
+#youtubePanel.show,#spotifyPanel.show{display:block}
+
+#youtubeFrame{
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:15px;
+ background:#050505;
+ box-shadow:0 0 30px var(--glow);
+}
+
+.searchrow{
+ display:flex;
+ gap:8px;
+ margin-bottom:12px;
+}
+
+.searchrow input{
+ flex:1;
+ min-width:0;
+ padding:13px;
+ border:1px solid #ffffff44;
+ border-radius:25px;
+ background:#ffffff15;
+ color:white;
+ outline:none;
+}
+
+.searchrow button{
+ padding:12px 17px;
+ border:0;
+ border-radius:25px;
+ background:var(--accent);
+ color:#07101b;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.spotifybox{
+ padding:25px;
+ border:1px solid #ffffff30;
+ border-radius:18px;
+ background:#ffffff10;
+}
+
+.spotifybox button{
+ border:0;
+ border-radius:30px;
+ padding:13px 25px;
+ background:#1ed760;
+ color:#07100a;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.bottom{
+ position:fixed;
+ bottom:15px;
+ left:50%;
+ transform:translateX(-50%);
+ width:min(850px,94%);
+ padding:15px 22px;
+ border-radius:20px;
+ border:1px solid #ffffff30;
+ background:#151820d9;
+ backdrop-filter:blur(25px);
+ z-index:6;
+}
+
+.progress{
+ height:4px;
+ background:#ffffff35;
+ border-radius:10px;
+ margin-bottom:15px;
+ cursor:pointer;
+}
+
+#fill{
+ height:100%;
+ width:0%;
+ background:var(--accent);
+ border-radius:10px;
+}
+
+.controls{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:22px;
+}
+
+.controls button{
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:19px;
+ cursor:pointer;
+}
+
+#play{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ background:var(--accent);
+ color:#07101b;
+}
+
+.time{
+ color:#aaa;
+ font-size:10px;
+}
+
 @media(max-width:700px){
- header{height:90px}
- #clock{font-size:45px}
- .logo{left:14px;font-size:9px;letter-spacing:2px}
- .upload{right:12px;top:30px;padding:8px}
- main{display:block;padding:5px 12px 120px;height:calc(100vh - 90px)}
- .queue{position:fixed;left:10px;top:105px;width:185px;max-height:42vh;z-index:8;display:block;padding:12px}
- .queue.collapsed{width:48px;height:44px;min-height:44px;padding:6px}
- .queue.collapsed .queueTop{margin:0}
- .track{padding:6px;gap:8px}
- .track img{width:32px;height:32px}
- .track div{font-size:10px}
- .center{height:78%;justify-content:center;padding-top:12px}
- .modebar{margin-bottom:13px;position:relative;z-index:9}
- .carousel{gap:7px}
- .album{width:65px;height:145px}
- .album.active{width:155px;height:220px}
- .songname{font-size:21px;margin-top:20px}
+
+ header{
+  height:155px;
+  padding-top:12px;
+ }
+
+ .logo{
+  left:13px;
+  top:18px;
+  font-size:9px;
+  letter-spacing:2px;
+ }
+
+ #clock{
+  font-size:46px;
+  letter-spacing:5px;
+  margin-top:20px;
+ }
+
+ .addmusic{
+  right:10px;
+  top:13px;
+  padding:9px 11px;
+  font-size:9px;
+ }
+
+ .topbuttons{
+  width:92%;
+  margin-top:12px;
+  gap:5px;
+ }
+
+ .tab{
+  padding:12px 4px;
+  font-size:10px;
+  letter-spacing:1px;
+ }
+
+ main{
+  display:block;
+  height:calc(100vh - 155px);
+  padding:5px 10px 110px;
+ }
+
+ .queue{
+  position:fixed;
+  top:175px;
+  left:10px;
+  width:190px;
+  max-height:38vh;
+  z-index:7;
+  padding:12px;
+ }
+
+ .queue-closed .queue{
+  transform:translateX(-115%);
+ }
+
+ .center{
+  height:100%;
+  justify-content:center;
+ }
+
+ .now{margin-bottom:18px}
+
+ .carousel{gap:6px}
+
+ .album{
+  width:55px;
+  height:130px;
+ }
+
+ .album.active{
+  width:155px;
+  height:220px;
+ }
+
+ .songname{
+  font-size:21px;
+  margin-top:20px;
+ }
+
  .artist{font-size:11px}
- .bottom{bottom:12px;width:94%;padding:12px;border-radius:17px}
- .controls{gap:14px}
- .sidebuttons{display:none}
- #ytFrame{transform:scale(1.5)}
+
+ .lyrics{
+  font-size:14px;
+  margin-top:18px;
+ }
+
+ .bottom{
+  bottom:10px;
+  width:96%;
+  padding:12px;
+ }
+
+ .controls{gap:13px}
+
+ .controls button{font-size:17px}
+
+ #play{
+  width:42px;
+  height:42px;
+ }
+
+ #youtubePanel,#spotifyPanel{
+  width:100%;
+ }
+
+ .searchrow button{padding:10px}
 }
 </style>
 </head>
+
 <body>
 
-<img id="bg" src="" alt="">
-<iframe id="ytFrame" title="YouTube music video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<img id="bg" alt="">
 <div class="overlay"></div>
 <div class="glow"></div>
 
 <header>
  <div class="logo">AFTER<span>GLOW</span></div>
- <div id="date"></div>
+
  <div id="clock">00:00</div>
- <button class="upload" onclick="document.getElementById('files').click()">＋ ADD MUSIC</button>
+
+ <button class="addmusic"
+ onclick="document.getElementById('files').click()">
+ + ADD MUSIC
+ </button>
+
+ <div class="topbuttons">
+  <button class="tab active" id="myTab" onclick="showTab('my')">MY MUSIC</button>
+  <button class="tab" id="spotifyTab" onclick="showTab('spotify')">SPOTIFY</button>
+  <button class="tab" id="youtubeTab" onclick="showTab('youtube')">YOUTUBE</button>
+ </div>
 </header>
 
-<main>
- <aside class="queue" id="queue">
-  <div class="queueTop">
+<main id="layout">
+
+ <aside class="queue">
+  <div class="queuehead">
    <div class="heading">CONTINUE PLAYING</div>
-   <button class="queueToggle" id="queueToggle" type="button" onclick="toggleQueue()" aria-label="Collapse queue" title="Collapse queue">‹</button>
+   <button class="collapse" onclick="toggleQueue()">‹</button>
   </div>
+
   <div id="queueList">
    <div class="track active">
     <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100">
@@ -119,60 +566,53 @@ main{height:calc(100vh - 105px);display:grid;grid-template-columns:260px 1fr;pad
   </div>
  </aside>
 
+ <button class="openqueue" onclick="toggleQueue()">›</button>
+
  <section class="center">
-  <div class="modebar">
-   <button type="button" id="localMode" class="active" onclick="setMode('local')">MY MUSIC</button>
-   <button type="button" id="spotifyMode" onclick="setMode('spotify')">SPOTIFY</button>
-   <button type="button" id="youtubeMode" onclick="setMode('youtube')">YOUTUBE</button>
+
+  <div id="myPanel">
+   <div class="now">NOW PLAYING</div>
+
+   <div class="carousel">
+    <img class="album" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500">
+    <img class="album active" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500">
+    <img class="album" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500">
+   </div>
+
+   <div class="songname" id="song">Nothing playing</div>
+   <div class="artist" id="artist">Choose your music source</div>
+   <div class="lyrics" id="lyrics">♫ Your lyrics will appear here ♫</div>
   </div>
 
-  <div class="now" id="nowLabel">NOW PLAYING</div>
-
-  <div class="carousel" id="carousel">
-   <img class="album" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500">
-   <img class="album active" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500">
-   <img class="album" onerror="this.style.display='none'" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500">
+  <div id="spotifyPanel">
+   <div class="now">SPOTIFY PLAYER</div>
+   <div class="spotifybox">
+    <h2>Connect Spotify</h2>
+    <p>Connect your Spotify account to play your music here.</p>
+    <button onclick="connectSpotify()">CONNECT SPOTIFY</button>
+    <p id="spotifyStatus">Spotify connection is not configured yet.</p>
+   </div>
   </div>
 
-  <div class="songname" id="song">Nothing playing</div>
-  <div class="artist" id="artist">Add your music to begin</div>
-  <div class="lyrics" id="lyrics">♪ Your lyrics will appear here ♪</div>
-
-  <div class="videoPanel" id="youtubePanel">
-   <input id="artistInput" placeholder="Artist name (helps find the exact video)">
-   <button onclick="findMatchingVideo()">FIND MATCHING MUSIC VIDEO</button>
-   <div id="videoResults"></div>
+  <div id="youtubePanel">
+   <div class="now">YOUTUBE MUSIC VIDEOS</div>
+   <div class="searchrow">
+    <input id="youtubeSearch" placeholder="Search for a song or music video">
+    <button onclick="searchYouTube()">SEARCH</button>
+   </div>
+   <iframe id="youtubeFrame"
+    allow="autoplay; encrypted-media; picture-in-picture"
+    allowfullscreen></iframe>
   </div>
 
-  <div class="videoPanel" id="spotifyPanel">
-   <div style="font-size:11px;color:#ccc;text-align:left">Paste a Spotify track, album, or playlist link to load its official Spotify player.</div>
-   <input id="spotifyUrl" placeholder="https://open.spotify.com/track/...">
-   <button onclick="loadSpotify()">OPEN SPOTIFY PLAYER</button>
-   <div id="spotifyEmbed"></div>
-  </div>
-
-  <div class="dots">
-   <div class="dot active"></div>
-   <div class="dot"></div>
-   <div class="dot"></div>
-   <div class="dot"></div>
-   <div class="dot"></div>
-   <div class="dot"></div>
-  </div>
  </section>
 </main>
-
-<div class="sidebuttons">
- <button onclick="document.getElementById('files').click()">⌕</button>
- <button onclick="toggleShuffle()">⤨</button>
- <button onclick="document.getElementById('bgfile').click()">▣</button>
- <button onclick="document.getElementById('settings').classList.toggle('show')">⚙</button>
-</div>
 
 <div class="bottom">
  <div class="progress" id="progress" onclick="seek(event)">
   <div id="fill"></div>
  </div>
+
  <div class="controls">
   <span class="time" id="current">0:00</span>
   <button onclick="previous()">◀◀</button>
@@ -180,121 +620,111 @@ main{height:calc(100vh - 105px);display:grid;grid-template-columns:260px 1fr;pad
   <button onclick="next()">▶▶</button>
   <span class="time" id="duration">0:00</span>
   <button onclick="toggleRepeat()">⟳</button>
-  <button onclick="document.getElementById('files').click()">♫</button>
  </div>
 </div>
 
-<div class="config" id="settings">
- <b style="font-size:12px;letter-spacing:2px">AFTERGLOW SETTINGS</b>
- <label>YouTube Data API key (needed for exact video search)</label>
- <input id="ytKey" type="password" placeholder="Paste your YouTube API key">
- <label>Lyrics</label>
- <textarea id="lyricsInput" rows="3" placeholder="Paste lyrics here (manual lyrics display; timed lyric sync needs a lyrics source)"></textarea>
- <button onclick="saveSettings()">SAVE SETTINGS</button>
- <p style="font-size:10px;color:#aaa">Your API key stays in this browser page. Do not share this file with your key saved in it.</p>
-</div>
-
 <input id="files" type="file" accept="audio/*" multiple hidden>
-<input id="bgfile" type="file" accept="image/*" hidden>
 <audio id="audio"></audio>
 
 <script>
 const audio=document.getElementById('audio');
-let songs=[],index=0,shuffle=false,repeat=false,mode='local',currentVideoId='';
-const $=id=>document.getElementById(id);
+let songs=[];
+let index=0;
+let repeat=false;
+let queueClosed=false;
 
-function initMobileQueue(){
- if(window.matchMedia('(max-width:700px)').matches){
-  $('queue').classList.add('collapsed');
-  $('queueToggle').textContent='›';
-  $('queueToggle').title='Expand queue';
-  $('queueToggle').setAttribute('aria-label','Expand queue');
+function updateClock(){
+ const d=new Date();
+ document.getElementById('clock').textContent=
+ d.toLocaleTimeString([],{
+  hour:'2-digit',
+  minute:'2-digit',
+  hour12:false
+ });
+}
+updateClock();
+setInterval(updateClock,1000);
+
+function toggleQueue(){
+ queueClosed=!queueClosed;
+ document.getElementById('layout')
+ .classList.toggle('queue-closed',queueClosed);
+}
+
+function showTab(tab){
+ ['my','spotify','youtube'].forEach(t=>{
+  document.getElementById(t+'Panel').style.display=
+   t===tab?'block':'none';
+
+  document.getElementById(t+'Tab').classList.toggle(
+   'active',t===tab
+  );
+ });
+
+ if(tab==='my'){
+  document.getElementById('myPanel').style.display='block';
  }
 }
 
-function toggleQueue(){
- const q=$('queue');
- const collapsed=q.classList.toggle('collapsed');
- $('queueToggle').textContent=collapsed?'›':'‹';
- $('queueToggle').title=collapsed?'Expand queue':'Collapse queue';
- $('queueToggle').setAttribute('aria-label',collapsed?'Expand queue':'Collapse queue');
-}
-
-function clock(){
- const d=new Date();
- $('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
- $('date').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
-}
-
-clock();
-setInterval(clock,1000);
-initMobileQueue();
-window.addEventListener('resize',initMobileQueue);
-
-function setMode(m){
- mode=m;
- ['local','spotify','youtube'].forEach(x=>$(x+'Mode').classList.toggle('active',x===m));
- $('youtubePanel').style.display=m==='youtube'?'block':'none';
- $('spotifyPanel').style.display=m==='spotify'?'block':'none';
- $('nowLabel').textContent=m==='youtube'?'MATCHING MUSIC VIDEO':m==='spotify'?'SPOTIFY PLAYER':'NOW PLAYING';
- $('ytFrame').style.display=m==='youtube'&&currentVideoId?'block':'none';
- if(m!=='youtube')$('ytFrame').src='';
- if(m!=='spotify')$('spotifyEmbed').innerHTML='';
-}
+document.getElementById('files').onchange=e=>{
+ [...e.target.files].forEach(file=>{
+  songs.push({
+   name:file.name.replace(/\.[^.]+$/,''),
+   url:URL.createObjectURL(file)
+  });
+ });
+ renderQueue();
+ if(songs.length===e.target.files.length)loadSong(0);
+};
 
 function loadSong(i){
  if(!songs.length)return;
  index=(i+songs.length)%songs.length;
- const s=songs[index];
- audio.src=s.url;
- $('song').textContent=s.name;
- $('artist').textContent='LOCAL MUSIC';
- $('play').textContent='Ⅱ';
- audio.play().catch(()=>{});
+ audio.src=songs[index].url;
+ document.getElementById('song').textContent=songs[index].name;
+ document.getElementById('artist').textContent='LOCAL MUSIC';
+ document.getElementById('play').textContent='Ⅱ';
+ audio.play();
  renderQueue();
- if(mode==='youtube')findMatchingVideo();
 }
 
 function renderQueue(){
- $('queueList').innerHTML=songs.map((s,i)=>`
+ document.getElementById('queueList').innerHTML=
+ songs.map((s,i)=>`
  <div class="track ${i===index?'active':''}" onclick="loadSong(${i})">
- <img src="${s.cover||'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100'}">
- <div>${escapeHTML(s.name)}<small>${i===index?'NOW PLAYING':'UP NEXT'}</small></div>
+ <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=100">
+ <div>${escapeHTML(s.name)}
+ <small>${i===index?'NOW PLAYING':'UP NEXT'}</small></div>
  </div>`).join('');
 }
 
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-$('files').onchange=e=>{
- [...e.target.files].forEach(f=>songs.push({name:f.name.replace(/\.[^.]+$/,''),url:URL.createObjectURL(f)}));
- renderQueue();
- if(songs.length&&!audio.src)loadSong(0);
-};
-
 function togglePlay(){
- if(mode==='local'){
-  if(!audio.src)return;
-  if(audio.paused){audio.play();$('play').textContent='Ⅱ'}
-  else{audio.pause();$('play').textContent='▶'}
+ if(!audio.src)return;
+ if(audio.paused){
+  audio.play();
+  document.getElementById('play').textContent='Ⅱ';
+ }else{
+  audio.pause();
+  document.getElementById('play').textContent='▶';
  }
 }
 
 function next(){
- if(mode==='local'&&songs.length)loadSong(shuffle?Math.floor(Math.random()*songs.length):index+1);
+ if(songs.length)loadSong(index+1);
 }
 
 function previous(){
- if(mode==='local'&&songs.length){
-  if(audio.currentTime>3){audio.currentTime=0;return}
+ if(audio.currentTime>3){
+  audio.currentTime=0;
+ }else if(songs.length){
   loadSong(index-1);
  }
-}
-
-function toggleShuffle(){
- shuffle=!shuffle;
- alert(shuffle?'Shuffle on':'Shuffle off');
 }
 
 function toggleRepeat(){
@@ -306,13 +736,15 @@ audio.onended=()=>{if(!repeat)next()};
 
 audio.ontimeupdate=()=>{
  if(!audio.duration)return;
- $('fill').style.width=(audio.currentTime/audio.duration*100)+'%';
- $('current').textContent=fmt(audio.currentTime);
- $('duration').textContent=fmt(audio.duration);
+ document.getElementById('fill').style.width=
+ (audio.currentTime/audio.duration*100)+'%';
+ document.getElementById('current').textContent=fmt(audio.currentTime);
+ document.getElementById('duration').textContent=fmt(audio.duration);
 };
 
 function fmt(s){
- return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ return Math.floor(s/60)+':'+
+ String(Math.floor(s%60)).padStart(2,'0');
 }
 
 function seek(e){
@@ -321,97 +753,21 @@ function seek(e){
  audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration;
 }
 
-$('bgfile').onchange=e=>{
- const f=e.target.files[0];
- if(f)$('bg').src=URL.createObjectURL(f);
-};
-
-function saveSettings(){
- localStorage.setItem('afterglowYtKey',$('ytKey').value);
- $('lyrics').textContent=$('lyricsInput').value||'♪ Your lyrics will appear here ♪';
- $('settings').classList.remove('show');
+function searchYouTube(){
+ const q=document.getElementById('youtubeSearch').value.trim();
+ if(!q)return;
+ window.open(
+  'https://www.youtube.com/results?search_query='+
+  encodeURIComponent(q+' official music video'),
+  '_blank'
+ );
 }
 
-$('ytKey').value=localStorage.getItem('afterglowYtKey')||'';
-
-async function findMatchingVideo(){
- const key=$('ytKey').value.trim();
- const title=$('song').textContent;
- const artist=$('artistInput').value.trim();
-
- if(!key){
-  $('videoResults').textContent='Add a YouTube Data API key in ⚙ Settings to search for the exact matching video.';
-  return;
- }
-
- if(!title||title==='Nothing playing'){
-  $('videoResults').textContent='Play or load a song first.';
-  return;
- }
-
- const q=(title+' '+artist+' official music video').trim();
- $('videoResults').textContent='Searching for the closest match…';
-
- try{
-  const url='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&videoEmbeddable=true&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key);
-  const res=await fetch(url);
-  const data=await res.json();
-  if(!res.ok)throw new Error(data.error?.message||'Search failed');
-
-  const items=(data.items||[]).filter(v=>v.id?.videoId);
-
-  if(!items.length){
-   $('videoResults').textContent='No embeddable matching videos found.';
-   return;
-  }
-
-  $('videoResults').innerHTML=items.map(v=>`<div class="result" onclick="playVideo('${v.id.videoId}',${JSON.stringify(v.snippet.title).replace(/</g,'\\u003c')},'${v.snippet.thumbnails.default.url}')">${escapeHTML(v.snippet.title)}<br><span style="color:#aaa">${escapeHTML(v.snippet.channelTitle)}</span></div>`).join('');
- }catch(err){
-  $('videoResults').textContent='YouTube search error: '+err.message;
- }
-}
-
-function playVideo(id,title,thumb){
- currentVideoId=id;
- $('ytFrame').src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&playsinline=1';
- $('ytFrame').style.display='block';
- $('song').textContent=title;
- $('artist').textContent='YOUTUBE MUSIC VIDEO';
- $('bg').src=thumb;
- sampleColor(thumb);
- $('videoResults').innerHTML='<div class="result">Now showing: '+escapeHTML(title)+'</div>';
-}
-
-function sampleColor(src){
- const img=new Image();
- img.crossOrigin='anonymous';
- img.onload=()=>{
-  try{
-   const c=document.createElement('canvas');
-   c.width=c.height=1;
-   const x=c.getContext('2d');
-   x.drawImage(img,0,0,1,1);
-   const d=x.getImageData(0,0,1,1).data;
-   document.documentElement.style.setProperty('--accent',`rgb(${d[0]},${d[1]},${d[2]})`);
-  }catch(e){}
- };
- img.src=src;
-}
-
-function loadSpotify(){
- const raw=$('spotifyUrl').value.trim();
- const match=raw.match(/open\.spotify\.com\/(track|album|playlist|artist)\/([A-Za-z0-9]+)/);
-
- if(!match){
-  $('spotifyEmbed').textContent='Paste a valid Spotify track, album, playlist, or artist link.';
-  return;
- }
-
- $('spotifyEmbed').innerHTML=`<iframe title="Spotify player" style="border-radius:12px;margin-top:10px" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-
- $('song').textContent='Spotify playback';
- $('artist').textContent='Playing in Spotify embed';
+function connectSpotify(){
+ document.getElementById('spotifyStatus').textContent=
+ 'Add your Spotify Client ID and redirect URI in the connection code to enable your account.';
 }
 </script>
+
 </body>
 </html>
